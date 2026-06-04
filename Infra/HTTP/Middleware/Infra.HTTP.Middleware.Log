@@ -1,0 +1,57 @@
+unit Infra.HTTP.Middleware.Log;
+
+interface
+
+uses
+  Horse;
+
+type
+  TLogProc = reference to procedure(const AMsg: string);
+
+procedure ConfigurarLog(ALogProc: TLogProc);
+procedure LogMiddleware(Req: THorseRequest; Res: THorseResponse; Next: TProc);
+
+implementation
+
+uses
+  System.SysUtils, System.Diagnostics;
+
+var
+  GLogProc: TLogProc;
+
+procedure ConfigurarLog(ALogProc: TLogProc);
+begin
+  GLogProc := ALogProc;
+end;
+
+procedure DoLog(const AMsg: string);
+begin
+  if Assigned(GLogProc) then
+    GLogProc(AMsg);
+end;
+
+procedure LogMiddleware(Req: THorseRequest; Res: THorseResponse; Next: TProc);
+var
+  LStopwatch: TStopwatch;
+  LMethod, LPath: string;
+begin
+  LMethod := Req.RawWebRequest.Method;
+  LPath   := Req.RawWebRequest.PathInfo;
+
+  // entrada
+  DoLog(Format('--> %s %s', [LMethod, LPath]));
+  if Req.Body <> '' then
+    DoLog(Format('    body: %s', [Req.Body]));
+
+  LStopwatch := TStopwatch.StartNew;
+  try
+    Next();   // processa a requisição (controller roda aqui)
+  finally
+    LStopwatch.Stop;
+    // saída
+    DoLog(Format('<-- %s %s [%d] (%dms)',
+      [LMethod, LPath, Res.Status, LStopwatch.ElapsedMilliseconds]));
+  end;
+end;
+
+end.

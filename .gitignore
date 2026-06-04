@@ -1,0 +1,14 @@
+*.exe
+*.dcu
+*.~*
+__history/
+__recovery/
+*.local
+*.identcache
+*.dsk
+*.res
+Win32/
+Win64/
+Android/
+Data/
+*.s3db

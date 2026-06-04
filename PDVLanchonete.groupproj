@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{1A39F779-807B-465C-A54A-4A08EF2F5863}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="ApiBackendServer.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="ApiBackendServerTest.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="GestorLanchonete.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="ApiBackendServer">
+        <MSBuild Projects="ApiBackendServer.dproj"/>
+    </Target>
+    <Target Name="ApiBackendServer:Clean">
+        <MSBuild Projects="ApiBackendServer.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ApiBackendServer:Make">
+        <MSBuild Projects="ApiBackendServer.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ApiBackendServerTest">
+        <MSBuild Projects="ApiBackendServerTest.dproj"/>
+    </Target>
+    <Target Name="ApiBackendServerTest:Clean">
+        <MSBuild Projects="ApiBackendServerTest.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ApiBackendServerTest:Make">
+        <MSBuild Projects="ApiBackendServerTest.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="GestorLanchonete">
+        <MSBuild Projects="GestorLanchonete.dproj"/>
+    </Target>
+    <Target Name="GestorLanchonete:Clean">
+        <MSBuild Projects="GestorLanchonete.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="GestorLanchonete:Make">
+        <MSBuild Projects="GestorLanchonete.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="ApiBackendServer;ApiBackendServerTest;GestorLanchonete"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="ApiBackendServer:Clean;ApiBackendServerTest:Clean;GestorLanchonete:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="ApiBackendServer:Make;ApiBackendServerTest:Make;GestorLanchonete:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
