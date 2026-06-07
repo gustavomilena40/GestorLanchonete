@@ -4,7 +4,8 @@ interface
 
 uses
   System.Generics.Collections,
-  Infra.Repository.Generic, Model.classes.Produto, Model.classes.Ingrediente;
+  Infra.Repository.Generic, Model.classes.Produto, Model.classes.Ingrediente,
+  System.SysUtils;
 
 type
   TProdutoRepository = class(TRepositoryGeneric<TProduto>)
@@ -18,12 +19,15 @@ type
     function GetById(AId: Integer): TProduto;   // sobrescreve pra trazer ingredientes
     function Insert(AObj: TProduto): Integer;
     procedure Update(AObj: TProduto);
+    function GetImagem(AId: Integer): TBytes;
+    procedure SetImagem(AId: Integer; const AImagem: TBytes);
+
   end;
 
 implementation
 
 uses
-  REST.Json;
+  REST.Json, System.Classes, Data.DB;
 
 constructor TProdutoRepository.Create;
 begin
@@ -84,7 +88,7 @@ begin
   Mapa := TDictionary<Integer, TProduto>.Create;
   try
     // Query 1: todos os produtos
-    FDM.FQuery.SQL.Text := 'SELECT * FROM produtos';
+    FDM.FQuery.SQL.Text := 'SELECT id, nome, valorBase, idCategoria, tipoPreco FROM produtos ';
     FDM.FQuery.Open;
     while not FDM.FQuery.Eof do
     begin
@@ -93,6 +97,7 @@ begin
       Prod.Nome       := FDM.FQuery.FieldByName('nome').AsString;
       Prod.ValorBase  := FDM.FQuery.FieldByName('valorBase').AsFloat;
       Prod.IdCategoria := FDM.FQuery.FieldByName('idCategoria').AsInteger;
+      prod.tipoPreco  := FDM.FQuery.FieldByName('tipoPreco').asinteger =1;
       Result.Add(Prod);
       Mapa.Add(Prod.Id, Prod);    // índice pra costurar os ingredientes depois
       FDM.FQuery.Next;
@@ -131,12 +136,13 @@ begin
   FDM.FQuery.Open;
   try
     if not FDM.FQuery.IsEmpty then
-    begin
-      Result := TProduto.Create;
+    begin               Result := TProduto.Create;
       Result.Id          := FDM.FQuery.FieldByName('id').AsInteger;
       Result.Nome        := FDM.FQuery.FieldByName('nome').AsString;
       Result.ValorBase   := FDM.FQuery.FieldByName('valorBase').AsFloat;
+      result.tipoPreco   := FDM.FQuery.FieldByName('tipoPreco').asinteger =1;
       Result.IdCategoria  := FDM.FQuery.FieldByName('idCategoria').AsInteger;
+
     end;
   finally
     FDM.FQuery.Close;
@@ -151,11 +157,14 @@ begin
   FDM.Conexao.StartTransaction;
   try
     FDM.FQuery.SQL.Text :=
-      'INSERT INTO produtos (nome, valorBase, idCategoria) ' +
-      'VALUES (:nome, :valorBase, :idCategoria)';
+      'INSERT INTO produtos (nome, valorBase, idCategoria,tipoPreco) ' +
+      'VALUES (:nome, :valorBase, :idCategoria,:tipoPreco)';
     FDM.FQuery.ParamByName('nome').AsString       := AObj.Nome;
     FDM.FQuery.ParamByName('valorBase').AsFloat   := AObj.ValorBase;
     FDM.FQuery.ParamByName('idCategoria').AsInteger := AObj.IdCategoria;
+    FDM.FQuery.ParamByName('tipoPreco').AsInteger := Ord(AObj.TipoPreco);
+
+
     FDM.FQuery.ExecSQL;
 
     FDM.FQuery.SQL.Text := 'SELECT last_insert_rowid() AS id';
@@ -178,11 +187,13 @@ begin
   try
     FDM.FQuery.SQL.Text :=
       'UPDATE produtos SET nome = :nome, valorBase = :valorBase, ' +
-      'idCategoria = :idCategoria WHERE id = :id';
+      'idCategoria = :idCategoria, tipoPreco=:tipoPreco  WHERE id = :id';
     FDM.FQuery.ParamByName('nome').AsString        := AObj.Nome;
     FDM.FQuery.ParamByName('valorBase').AsFloat    := AObj.ValorBase;
     FDM.FQuery.ParamByName('idCategoria').AsInteger := AObj.IdCategoria;
     FDM.FQuery.ParamByName('id').AsInteger          := AObj.Id;
+    FDM.FQuery.ParamByName('tipoPreco').AsInteger := Ord(AObj.TipoPreco);
+
     FDM.FQuery.ExecSQL;
 
     // estratégia simples: apaga os vínculos e regrava
@@ -197,6 +208,35 @@ begin
     FDM.Conexao.Rollback;
     raise;
   end;
+end;
+
+function TProdutoRepository.GetImagem(AId: Integer): TBytes;
+begin
+  Result := nil;
+  FDM.FQuery.SQL.Text := 'SELECT imagem FROM produtos WHERE id = :id';
+  FDM.FQuery.ParamByName('id').AsInteger := AId;
+  FDM.FQuery.Open;
+  try
+    if (not FDM.FQuery.IsEmpty) and (not FDM.FQuery.FieldByName('imagem').IsNull) then
+      Result := FDM.FQuery.FieldByName('imagem').AsBytes;
+  finally
+    FDM.FQuery.Close;
+  end;
+end;
+
+procedure TProdutoRepository.SetImagem(AId: Integer; const AImagem: TBytes);
+var
+  Stream: TBytesStream;
+begin
+  Stream := TBytesStream.Create(AImagem);
+  try
+    FDM.FQuery.SQL.Text := 'UPDATE produtos SET imagem = :imagem WHERE id = :id';
+    FDM.FQuery.ParamByName('imagem').LoadFromStream(Stream, ftBlob);
+    FDM.FQuery.ParamByName('id').AsInteger := AId;
+    FDM.FQuery.ExecSQL;
+  finally
+    Stream.Free;
+end;
 end;
 
 end.

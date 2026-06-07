@@ -110,8 +110,19 @@ var
 begin
   Repo := TIngredienteRepository.Create;
   try
-    Repo.Delete(Req.Params['id'].ToInteger);
-    Res.Send('{"message":"Ingrediente excluído"}').Status(200);
+    try
+      Repo.Delete(Req.Params['id'].ToInteger);
+      Res.Send('{"message":"Ingrediente excluido"}').Status(200);
+    except
+      on E: Exception do
+      begin
+        // FK ou outro erro de exclusao -> mensagem amigavel
+        if Pos('FOREIGN KEY', UpperCase(E.Message)) > 0 then
+          Res.Send('{"error":"Nao e possivel excluir: ingrediente em uso em produtos ou pedidos."}').Status(409)
+        else
+          Res.Send(Format('{"error":"%s"}', [E.Message])).Status(400);
+      end;
+    end;
   finally
     Repo.Free;
   end;

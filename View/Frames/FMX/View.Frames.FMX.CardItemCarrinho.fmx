@@ -1,0 +1,98 @@
+object FrameCardItemCarrinho: TFrameCardItemCarrinho
+  Align = Top
+  Size.Width = 296.000000000000000000
+  Size.Height = 68.000000000000000000
+  Size.PlatformDefault = False
+  object recCard: TRectangle
+    Align = Client
+    Fill.Color = claWhite
+    Padding.Left = 3.000000000000000000
+    Padding.Right = 3.000000000000000000
+    Margins.Left = 3.000000000000000000
+    Margins.Right = 3.000000000000000000
+    Sides = [Bottom]
+    Size.Width = 290.000000000000000000
+    Size.Height = 68.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFFE8E8E8
+    object lbNome: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 12.000000000000000000
+      Margins.Right = 44.000000000000000000
+      Position.X = 17.000000000000000000
+      Position.Y = 12.000000000000000000
+      Size.Width = 226.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF333333
+      Text = 'Nome do produto'
+    end
+    object lbAdicionais: TLabel
+      Align = Top
+      StyledSettings = [Family]
+      Margins.Left = 14.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 14.000000000000000000
+      Position.X = 17.000000000000000000
+      Position.Y = 36.000000000000000000
+      Size.Width = 256.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.FontColor = xFF888888
+      Text = '+ Bacon, + Queijo'
+    end
+    object layRodape: TLayout
+      Align = Bottom
+      Position.X = 3.000000000000000000
+      Position.Y = 32.000000000000000000
+      Size.Width = 284.000000000000000000
+      Size.Height = 36.000000000000000000
+      Size.PlatformDefault = False
+      object lbValor: TLabel
+        Align = Left
+        StyledSettings = [Family]
+        Margins.Left = 14.000000000000000000
+        Position.X = 14.000000000000000000
+        Size.Width = 140.000000000000000000
+        Size.Height = 36.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 15.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        TextSettings.FontColor = xFF1F9D55
+        Text = 'R$ 0,00'
+      end
+      object recBtnRemover: TRectangle
+        Align = Right
+        Fill.Color = xFFFCEBEB
+        Margins.Top = 4.000000000000000000
+        Margins.Right = 14.000000000000000000
+        Margins.Bottom = 4.000000000000000000
+        Position.X = 188.000000000000000000
+        Position.Y = 4.000000000000000000
+        Size.Width = 82.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        XRadius = 8.000000000000000000
+        YRadius = 8.000000000000000000
+        OnClick = recBtnRemoverClick
+        object lbBtnRemover: TLabel
+          Align = Contents
+          StyledSettings = [Family]
+          Locked = True
+          Size.Width = 82.000000000000000000
+          Size.Height = 28.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 16.000000000000000000
+          TextSettings.FontColor = xFFD64545
+          TextSettings.HorzAlign = Center
+          Text = 'x'
+        end
+      end
+    end
+  end
+end

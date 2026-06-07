@@ -1,4 +1,3 @@
-*.exe
 *.dcu
 *.~*
 __history/
@@ -10,5 +9,4 @@ __recovery/
 Win32/
 Win64/
 Android/
-Data/
-*.s3db
+

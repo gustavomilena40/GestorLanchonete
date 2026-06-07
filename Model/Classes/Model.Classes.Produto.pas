@@ -12,6 +12,7 @@ type
     FNome: string;
     FValorBase: Double;
     FIdCategoria: Integer;
+    FtipoPreco: Boolean;   // <- novo
     FIngredientes: TObjectList<TIngrediente>;
   public
     constructor Create;
@@ -22,6 +23,8 @@ type
     property ValorBase: Double read FValorBase write FValorBase;
     property IdCategoria: Integer read FIdCategoria write FIdCategoria;
     property Ingredientes: TObjectList<TIngrediente> read FIngredientes write FIngredientes;
+    property tipoPreco: Boolean read FtipoPreco write FtipoPreco;   // <- novo
+
   end;
 
 implementation

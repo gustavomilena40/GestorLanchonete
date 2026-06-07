@@ -1,0 +1,346 @@
+inherited FrameCadastroUsuario: TFrameCadastroUsuario
+  Size.Width = 764.000000000000000000
+  Size.Height = 604.000000000000000000
+  object LayoutRaiz: TLayout
+    Align = Contents
+    Size.Width = 764.000000000000000000
+    Size.Height = 604.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object recHeader: TRectangle
+      Align = Top
+      Fill.Color = xFF004EA4
+      Size.Width = 764.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      object lbTitulo: TLabel
+        Align = Left
+        StyledSettings = [Family]
+        Margins.Left = 20.000000000000000000
+        Position.X = 20.000000000000000000
+        Size.Width = 300.000000000000000000
+        Size.Height = 60.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        TextSettings.FontColor = claWhite
+        Text = 'Cadastro de Usu'#225'rios'
+        TabOrder = 0
+      end
+    end
+    object recConteudo: TRectangle
+      Align = Client
+      Fill.Color = xFFF0F0F0
+      Size.Width = 764.000000000000000000
+      Size.Height = 544.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      object layForm: TLayout
+        Align = Bottom
+        Padding.Left = 20.000000000000000000
+        Padding.Top = 10.000000000000000000
+        Padding.Right = 20.000000000000000000
+        Padding.Bottom = 20.000000000000000000
+        Position.Y = 208.000000000000000000
+        Size.Width = 764.000000000000000000
+        Size.Height = 336.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        object recCardForm: TRectangle
+          Align = Client
+          Fill.Color = claWhite
+          Size.Width = 724.000000000000000000
+          Size.Height = 306.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Color = xFFE0E0E0
+          XRadius = 10.000000000000000000
+          YRadius = 10.000000000000000000
+          object VertScrollBox1: TVertScrollBox
+            Align = Client
+            Size.Width = 724.000000000000000000
+            Size.Height = 248.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            Viewport.Width = 708.000000000000000000
+            Viewport.Height = 248.000000000000000000
+            object layCampos: TLayout
+              Align = Top
+              Padding.Left = 16.000000000000000000
+              Padding.Top = 16.000000000000000000
+              Padding.Right = 16.000000000000000000
+              Size.Width = 708.000000000000000000
+              Size.Height = 380.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              object layNome: TLayout
+                Align = Top
+                Position.X = 16.000000000000000000
+                Position.Y = 16.000000000000000000
+                Size.Width = 676.000000000000000000
+                Size.Height = 78.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 0
+                object lbNome: TLabel
+                  Align = Top
+                  StyledSettings = [Family, FontColor]
+                  Size.Width = 676.000000000000000000
+                  Size.Height = 20.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 15.000000000000000000
+                  Text = 'Nome'
+                  TabOrder = 0
+                end
+                object recNome: TRectangle
+                  Align = Top
+                  Fill.Kind = None
+                  Margins.Top = 6.000000000000000000
+                  Position.Y = 26.000000000000000000
+                  Size.Width = 676.000000000000000000
+                  Size.Height = 45.000000000000000000
+                  Size.PlatformDefault = False
+                  Stroke.Color = xFFB7B7B7
+                  XRadius = 5.000000000000000000
+                  YRadius = 5.000000000000000000
+                  object edNome: TEdit
+                    Touch.InteractiveGestures = [LongTap, DoubleTap]
+                    Align = Client
+                    StyleLookup = 'transparentedit'
+                    TabOrder = 0
+                    Size.Width = 676.000000000000000000
+                    Size.Height = 45.000000000000000000
+                    Size.PlatformDefault = False
+                    TextPrompt = 'Nome completo'
+                  end
+                end
+              end
+              object layLogin: TLayout
+                Align = Top
+                Position.X = 16.000000000000000000
+                Position.Y = 94.000000000000000000
+                Size.Width = 676.000000000000000000
+                Size.Height = 78.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 1
+                object lbLogin: TLabel
+                  Align = Top
+                  StyledSettings = [Family, FontColor]
+                  Size.Width = 676.000000000000000000
+                  Size.Height = 20.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 15.000000000000000000
+                  Text = 'Login'
+                  TabOrder = 0
+                end
+                object recLogin: TRectangle
+                  Align = Top
+                  Fill.Kind = None
+                  Margins.Top = 6.000000000000000000
+                  Position.Y = 26.000000000000000000
+                  Size.Width = 676.000000000000000000
+                  Size.Height = 45.000000000000000000
+                  Size.PlatformDefault = False
+                  Stroke.Color = xFFB7B7B7
+                  XRadius = 5.000000000000000000
+                  YRadius = 5.000000000000000000
+                  object edLogin: TEdit
+                    Touch.InteractiveGestures = [LongTap, DoubleTap]
+                    Align = Client
+                    StyleLookup = 'transparentedit'
+                    TabOrder = 0
+                    Size.Width = 676.000000000000000000
+                    Size.Height = 45.000000000000000000
+                    Size.PlatformDefault = False
+                    TextPrompt = 'Usu'#225'rio de acesso'
+                  end
+                end
+              end
+              object laySenha: TLayout
+                Align = Top
+                Position.X = 16.000000000000000000
+                Position.Y = 172.000000000000000000
+                Size.Width = 676.000000000000000000
+                Size.Height = 78.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 2
+                object lbSenha: TLabel
+                  Align = Top
+                  StyledSettings = [Family, FontColor]
+                  Size.Width = 676.000000000000000000
+                  Size.Height = 20.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 15.000000000000000000
+                  Text = 'Senha'
+                  TabOrder = 0
+                end
+                object recSenha: TRectangle
+                  Align = Top
+                  Fill.Kind = None
+                  Margins.Top = 6.000000000000000000
+                  Position.Y = 26.000000000000000000
+                  Size.Width = 676.000000000000000000
+                  Size.Height = 45.000000000000000000
+                  Size.PlatformDefault = False
+                  Stroke.Color = xFFB7B7B7
+                  XRadius = 5.000000000000000000
+                  YRadius = 5.000000000000000000
+                  object edSenha: TEdit
+                    Touch.InteractiveGestures = [LongTap, DoubleTap]
+                    Align = Client
+                    StyleLookup = 'transparentedit'
+                    TabOrder = 0
+                    Password = True
+                    Size.Width = 676.000000000000000000
+                    Size.Height = 45.000000000000000000
+                    Size.PlatformDefault = False
+                    TextPrompt = 'Deixe vazio para manter a atual'
+                  end
+                end
+              end
+              object layPerfil: TLayout
+                Align = Top
+                Position.X = 16.000000000000000000
+                Position.Y = 250.000000000000000000
+                Size.Width = 676.000000000000000000
+                Size.Height = 78.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 3
+                object lbPerfil: TLabel
+                  Align = Top
+                  StyledSettings = [Family, FontColor]
+                  Size.Width = 676.000000000000000000
+                  Size.Height = 20.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 15.000000000000000000
+                  Text = 'Perfil'
+                  TabOrder = 0
+                end
+                object cbPerfil: TComboBox
+                  Align = Top
+                  Items.Strings = (
+                    'admin'
+                    'gerente'
+                    'atendente')
+                  ItemIndex = 2
+                  Margins.Top = 6.000000000000000000
+                  Position.Y = 26.000000000000000000
+                  Size.Width = 676.000000000000000000
+                  Size.Height = 45.000000000000000000
+                  Size.PlatformDefault = False
+                  TabOrder = 1
+                end
+              end
+            end
+          end
+          object layBotoesForm: TFlowLayout
+            Align = Bottom
+            Padding.Left = 16.000000000000000000
+            Padding.Right = 16.000000000000000000
+            Padding.Bottom = 12.000000000000000000
+            Position.Y = 248.000000000000000000
+            Size.Width = 724.000000000000000000
+            Size.Height = 58.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 1
+            Justify = Left
+            JustifyLastLine = Left
+            FlowDirection = LeftToRight
+            object recBtnNovo: TRectangle
+              Fill.Color = xFF6C757D
+              Position.X = 16.000000000000000000
+              Size.Width = 140.000000000000000000
+              Size.Height = 45.000000000000000000
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+              XRadius = 5.000000000000000000
+              YRadius = 5.000000000000000000
+              OnClick = recBtnNovoClick
+              object lbBtnNovo: TLabel
+                Align = Contents
+                StyledSettings = [Family]
+                Locked = True
+                Size.Width = 140.000000000000000000
+                Size.Height = 45.000000000000000000
+                Size.PlatformDefault = False
+                TextSettings.FontColor = claWhite
+                TextSettings.HorzAlign = Center
+                Text = 'Novo'
+              end
+            end
+            object recBtnSalvar: TRectangle
+              Fill.Color = xFF1F9D55
+              Margins.Left = 10.000000000000000000
+              Position.X = 166.000000000000000000
+              Size.Width = 140.000000000000000000
+              Size.Height = 45.000000000000000000
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+              XRadius = 5.000000000000000000
+              YRadius = 5.000000000000000000
+              OnClick = recBtnSalvarClick
+              object lbBtnSalvar: TLabel
+                Align = Contents
+                StyledSettings = [Family]
+                Locked = True
+                Size.Width = 140.000000000000000000
+                Size.Height = 45.000000000000000000
+                Size.PlatformDefault = False
+                TextSettings.FontColor = claWhite
+                TextSettings.HorzAlign = Center
+                Text = 'Salvar'
+              end
+            end
+            object recBtnExcluir: TRectangle
+              Fill.Color = xFFD64545
+              Margins.Left = 10.000000000000000000
+              Position.X = 316.000000000000000000
+              Size.Width = 140.000000000000000000
+              Size.Height = 45.000000000000000000
+              Size.PlatformDefault = False
+              Stroke.Kind = None
+              XRadius = 5.000000000000000000
+              YRadius = 5.000000000000000000
+              OnClick = recBtnExcluirClick
+              object lbBtnExcluir: TLabel
+                Align = Contents
+                StyledSettings = [Family]
+                Locked = True
+                Size.Width = 140.000000000000000000
+                Size.Height = 45.000000000000000000
+                Size.PlatformDefault = False
+                TextSettings.FontColor = claWhite
+                TextSettings.HorzAlign = Center
+                Text = 'Excluir'
+              end
+            end
+          end
+        end
+      end
+      object layLista: TLayout
+        Align = Client
+        Padding.Left = 20.000000000000000000
+        Padding.Top = 16.000000000000000000
+        Padding.Right = 20.000000000000000000
+        Padding.Bottom = 10.000000000000000000
+        Size.Width = 764.000000000000000000
+        Size.Height = 208.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        object ListBoxUsuarios: TListBox
+          Align = Client
+          Size.Width = 724.000000000000000000
+          Size.Height = 182.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          DisableFocusEffect = True
+          DefaultItemStyles.ItemStyle = ''
+          DefaultItemStyles.GroupHeaderStyle = ''
+          DefaultItemStyles.GroupFooterStyle = ''
+          OnItemClick = ListBoxUsuariosItemClick
+          Viewport.Width = 720.000000000000000000
+          Viewport.Height = 178.000000000000000000
+        end
+      end
+    end
+  end
+end

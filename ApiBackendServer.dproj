@@ -152,6 +152,18 @@
         <DCCReference Include="Infra\Repository\Infra.Repository.Usuario.pas"/>
         <DCCReference Include="Infra\HTTP\Controller\Infra.HTTP.Controller.Auth.pas"/>
         <DCCReference Include="Service\Security\Service.Security.Auth.pas"/>
+        <DCCReference Include="Model\Classes\Model.Classes.Cliente.pas"/>
+        <DCCReference Include="Infra\Repository\Infra.Repository.Cliente.pas"/>
+        <DCCReference Include="Infra\HTTP\Controller\Infra.HTTP.Controller.Cliente.pas"/>
+        <DCCReference Include="Model\Classes\Model.Classes.Pedido.pas"/>
+        <DCCReference Include="Model\Classes\Model.Classes.PedidoProdutoIngrediente.pas"/>
+        <DCCReference Include="Model\Classes\Model.Classes.PedidoProduto.pas"/>
+        <DCCReference Include="Infra\Repository\Infra.Repository.Pedido.pas"/>
+        <DCCReference Include="Infra\HTTP\Controller\Infra.HTTP.Controller.Pedido.pas"/>
+        <DCCReference Include="Infra\HTTP\Controller\Infra.HTTP.Controller.Usuario.pas"/>
+        <DCCReference Include="Model\Classes\Model.Classes.Dashboard.pas"/>
+        <DCCReference Include="Infra\Repository\Infra.Repository.Dashboard.pas"/>
+        <DCCReference Include="Infra\HTTP\Controller\Infra.HTTP.Controller.Dashboard.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

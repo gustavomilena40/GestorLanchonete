@@ -1,0 +1,419 @@
+inherited FrameLogin: TFrameLogin
+  Size.Width = 736.000000000000000000
+  Size.Height = 636.000000000000000000
+  object LayoutFundo: TLayout
+    Align = Contents
+    Size.Width = 736.000000000000000000
+    Size.Height = 636.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object RectangleFundoEscuro: TRectangle
+      Align = Contents
+      Fill.Color = x80000000
+      Size.Width = 736.000000000000000000
+      Size.Height = 636.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      object ColorAnimationFundo: TColorAnimation
+        Duration = 0.300000011920929000
+        PropertyName = 'Fill.Color'
+        StartValue = claNull
+        StopValue = x80000000
+      end
+    end
+    object LayoutCentral: TLayout
+      Align = Center
+      Margins.Left = 20.000000000000000000
+      Margins.Right = 20.000000000000000000
+      Size.Width = 435.000000000000000000
+      Size.Height = 551.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object VertScrollBox1: TVertScrollBox
+        Align = Client
+        Size.Width = 435.000000000000000000
+        Size.Height = 551.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Viewport.Width = 435.000000000000000000
+        Viewport.Height = 551.000000000000000000
+        object RectangleCard: TRectangle
+          Align = Client
+          Fill.Color = claWhite
+          Size.Width = 435.000000000000000000
+          Size.Height = 551.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Color = xFFE8DCC6
+          XRadius = 16.000000000000000000
+          YRadius = 16.000000000000000000
+          object LayoutConteudo: TLayout
+            Align = Client
+            Margins.Left = 24.000000000000000000
+            Margins.Top = 24.000000000000000000
+            Margins.Right = 24.000000000000000000
+            Margins.Bottom = 24.000000000000000000
+            Size.Width = 387.000000000000000000
+            Size.Height = 503.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            object LayoutIcone: TLayout
+              Align = Top
+              Size.Width = 387.000000000000000000
+              Size.Height = 60.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              object CircleIcone: TCircle
+                Align = Center
+                Fill.Color = xFF1A2551
+                Size.Width = 48.000000000000000000
+                Size.Height = 48.000000000000000000
+                Size.PlatformDefault = False
+                Stroke.Kind = None
+                object Image1: TImage
+                  MultiResBitmap.Height = 512
+                  MultiResBitmap.Width = 512
+                  MultiResBitmap = <
+                    item
+                      Width = 50
+                      Height = 50
+                      PNG = {
+                        89504E470D0A1A0A0000000D49484452000000320000003208060000001E3F88
+                        B10000000473424954080808087C08648800000B68494441546881ED996B8C5D
+                        D575C7FF6B9FF77DDF99B1C7C634C6607B6C0F60D7368E551B9A19300A100888
+                        D4A44A918A621917B590D256A9924A9D16B552AAB4CD03454051A3366913AC40
+                        9B979B40300DC1D8A4C6C5750D367E60D9C8D8CCEB3ECEB9E7B5F75EFD7067AE
+                        C7F678E68E31F9522FE94A77CEDD67EDF5DB7BEDB5D75A035C96CB7259FE5F08
+                        7D184A771CE5F969E25F4D8AE66A2D0BACB58061F8268CD3C2348F9595F34E6F
+                        2F259772CE4B02B275EB5663CE75B7DF02E6BB35E326667D8DE3661CCB3241D4
+                        9C85199052210C7C2612C74C32776A133F3038D8B67EC9ACFA07B5E103816CDD
+                        BADF9EBBFCAA4DACF190EDBABD9629104529D22486D60ACC7CF6644420216059
+                        361CD701008441F0AE00FD636DB0F6F8ED37CD1DFC95836CDF377287697B5FCA
+                        E5DCDE289488C2A0653811E05802A641606630034210B4664489869EC0E7382E
+                        323917811F9E92520DF4F5E69FFC95800C0C0C88BE8D7FFC77AEE73DC2CC08FC
+                        B3BDC2B5059881032742BC79BC81D39514CC4047DEC4E22B3D5C37DF83EB0834
+                        2206D0246266B85E0699AC03BFEA7FBF7AFAE4A63BFB7A863E3490ADBB8F14E7
+                        64BBBF5728656F191DAE436BD95291C9E6618B14078F57F5777F3E2AF61D0B90
+                        A40C219ABF6B66188270F51C07BF7563996FE829129B5904F5DA041724943B8B
+                        08EAC1DB7EBD7AD76D37CC3B78C941B6ED1A2E640ACE0B856276CDE870054073
+                        251DD783E7B9102ADCBEEDB5C1E3DFF9857F5FCD8FBC8C43CD837E8E84898669
+                        39EAD6EBDD6D5B3E31376828E7D30010F87510355DB1502A238EC2F7D25AD0D7
+                        7FC3ACB660DA026166B17D7FF5F98E72F1E6E1A1D1B3268CA270D826FD279FFC
+                        FCDE1F5321BBA398B116928EA7D647261AA951397172A87FEF136B3A6A113F9E
+                        C97A4B2A2355007C467710BC83A8FED19B564E1F04443B203F7B63E46F3B3B8B
+                        378F0C574063CB5CEE2C230AFD9DB55A7DCDDAC5B96F163ADCAF7675742C241D
+                        4DAB8F3845216B97165F99FD97E5F3BD1747068FAFF1ABC1BF963A8A20122022
+                        D42AA3C815B20B52617FA71D1BA7DD91E7F70EDD5C2C947FD66804D0AA1952CB
+                        9D6504F5FA4F8E9C1ABEE781BE05D1D2CFEE99CF261D216118AC653BF302000C
+                        A70095543F7EE089553F058097F6D7BF5228E61EA98E565BE7A6A3AB84A1F747
+                        1EDDB0A2F3EFA7D235E58E3CB97BB765403CCECCD052B6B6BC56ADFF976F9EBE
+                        FB81BE051100688BD71B6E714610CDD94D8071CBF89F7DBDF9CF55872BDF2A96
+                        8B2D10BF16C2B29DC75E39105C71D1208B9C6BEE2F779597047E1D2082E3BA88
+                        1A415586F253B72F5AD43A08A4C5FC36BDF46CD10A44347FE2A3A1832737D546
+                        6AFB73F902C08C388E502C66B351927CE1A240985928E63F8AA333ABEC653C44
+                        71F8F90DAB3B8E4F1C4BC46AFC4E9891108135AB898F366EEC4D24CB4D4A4A08
+                        C30411A15E6B4008F1BB3BF6D667CF1864FBBECAFA5C36BF2C6C046310595447
+                        2B6F6E58DEF5D4F90689B7C1FA22400440C6DBE73EDEB0BC73571004DFCB15F2
+                        0080344D502A17B29190F7CD188409F7DA8ED9F255C7B140A0AF12D1794B9FC6
+                        FA1519570232EC194010584620A5FE63B29F4D617E39896310354D4C130634EE
+                        9D3108697C2C8E9B6E655A162AA3559F1CF1DC64630F7F73E5A0009E36DC22DA
+                        733186E196A0A3FACB6F3DBD6AD76423FA97175F0B027FBFEB790080280AC1E0
+                        D52F1DAC75B50DF293DD837399B0288D9BE7D9753D30D42FFB7A0A17CC7F62E6
+                        3F97E1C821C3ED98068621EC1C74D268285B6C9962200C613CEF38160040C914
+                        996C3E2B13756DDB20A62DAE725DCF536A6C474C010DDA3DD5A4479F5A5D952A
+                        BD8DD3E080999D0D32ACF3C69030607A5D60AD46950AEE3AF48D556F4DA55308
+                        F14B3D76F49819B663C2605ADC36086B9E6BD976EB7C300306C4E1A9260580C3
+                        4FAD3EE2BDB6E37A1556BFC2A051C329C2F0CACD8F5B0220E234F19F491A83CB
+                        DF7E72CD8BD3E9934A1E8BA2A8754E9AB737CF9B6CAC39D94322232F26647C4A
+                        03C418996AD2A59BF7AE145E616394369E7EEB1BBD7FB8F00F0EFDA9D0B25FA7
+                        F1521264309947A599BE7CF8EB2B07973DB43FB7ECF70FFEB596E1AB079E58F1
+                        A30BE9B4855D4D93182404C6033C03F9B6418CC91E0A9ED4F1576D7ED26A18BF
+                        F15720F12819B62193DA23CB1E7CE39FB58AFEE9CDD9D7FE1403D48A4A4BB7EC
+                        BD76E943FB1ED1909B4CBBD80D21D0F3D0FE67A4AE3C7CE48975EF9FAB3B410C
+                        C1E63979949E34AD9A1444410713AB38D1DCD9D2B9E3AEDDB4AB3B3472CF1A6E
+                        719D8A4621FD5320C372C9CD6F162ADEDCF3DE9E0A1EDCF33E011ACC9D106296
+                        B072D06900199C0648C0F23AEE13313EBA64D3AE4F1D787AEDEB67AD9D42DE76
+                        6DA43205D04A0CFDC96C9EFC8C309D9269D2CA740501ACE9EA8963163EF0F22C
+                        6965B60B27B74E3606C15A8EDDD4122AAA40CB08C2B04B86E92D16A6B7844C67
+                        166B05158D825582F18E846C0C4198F655E4E45F5CBA79E7CAB3EC20F3238EEB
+                        82C74E3C03001927DB0631898F858D201146D3C9A46230F4AAD6800116869D7B
+                        D6708ACB64383C990A8019AC52681942CBB069FCA4B73F41C53508611761647F
+                        70CD961DAD348408AB0C93C6BE13D244811987DA06F9F9BF7DFD248023B6DDEC
+                        74C4610810D6BEB07BA408004BDE7BFDCFACCCAC1B55388C4BD3516AC2184E71
+                        9EA9DC56F38195DA90C4CD54CC304C047E2D320CF37FDB06191818D060FCC271
+                        9B77419A262895CAA5EED9661FF0ED0209FB0B2AAE5C0280892C04198DC0F44A
+                        775B77EE5ACBCCF36CD75D19850D0080E37A00E18DBEDEDCA9B6410080C1CFC9
+                        54637CC5A55488251EFCB5FB7BFE82AC9CD3F4F34B2CDC0CB0852C7F71C75BD5
+                        2F66B219D2BAB923B62340C0BF5FE8D50B829465C7F67AADF28E97C900683607
+                        94A48FAFBB2EFF70B53202FA70BAADF0EB55F4CECFDE916AFABD7AAD0A00304D
+                        0BB54A3DD1092E58F65E1064F56A4A09F89A97B1309E3B49C5F8F46F76A1232F
+                        54242FA2FE98469A17AFD6BFD33F4B7BB680D6CD4644BE90452AE533E7D6416D
+                        810040238D9F1A1DAA9EF032390040942ACCEDB0C583B7CDD15AB1966AAAB767
+                        26CC40104AFEEDBE2EB5E2EAAC118C15749665A35E0F52D334FE72AAF7A704B9
+                        73F5150D68FE9CED58CDEE06003F5458D393B3B6DCD1AD52A97422F9033B99D2
+                        40AD21F9DEF59DF2936B3BCC203A13A68BE52C9238FA525F6F71CA5C6FDA42BB
+                        7F45F9B9D1E1D16F953B0B671A0291C2CD2B8AD6A3F7CE539E45AA1EE98B2974
+                        010061C248A5D60FDC3A5B7EA6BFCB8C5226CD4D972A964A181EACEE392A8F4D
+                        B91B409B97C0AB274E7871B5B0A3502CFCFAE8C868EBC6CF7B068E0FC6F2DB2F
+                        0EF1EB877D8388846B0B8869B4320371CA48A5E2C5F33CF599FE2E5CBF206B04
+                        916E41E4F20524493C9CD4FD35B7DCD07DF4928000C0F37B06AF7033DE7F66B2
+                        D94595311806E0D90204E8D70F07EA85FFAED0C113A1F0234D444486A0161433
+                        A0344333C3B5482FE876F5C7561479FDB29CE1D88668446A6C5C1342CAD4AFFB
+                        B55B6F5BD9BDB31DFB66E4DEDB76BD7B65B654FE61A19059313A7CA689460464
+                        1C034A693E3114EB83EF467CF4748CE1AA4418333100D70477142CFEC86C073D
+                        F35C5A30C7168E6D8846ACA12764A8C552096118BD5FADD6EEF9C49AEE57DBB5
+                        6DC6E7F4FBAF0CE6CB5DDE3F6473D9FBA2468C306CB45C8D08B04C01DB243033
+                        A752633CB29906B1691009412415234E7942E1C6B06C07856206F55A63A7EFFB
+                        F7DFBEBAFBC84CECBAE880F3D29BB5CF9A86F5582EEFCEF5EB1192F8FC9EEF78
+                        6D46182B8A268908A669215FC8C2F7C39099FFE6F4BE1F3FB671E3C61907F60F
+                        1439B7BD7C685671CE950F2BA537657299395A03511842A629F8027D2E228261
+                        9A70DD0C4C8B10F80D5F10BE9B448D2FF72F6FEF5F0893EABD688A09F2A3FFA9
+                        944B8E739756F21ECDBCD630AD6ED775C70BB2966806D238459C445501B1874C
+                        F14392F4EC8DBDDE056FEC76E592274CBB0E7121D28D1ED2BC88A59EA7A08B04
+                        100951378438258471840C7970DDC2FC79A5ED65B92C97E5B24C2BFF07B89072
+                        FCA1A3969A0000000049454E44AE426082}
+                      FileName = 'C:\Users\Gustavo\Desktop\PDVLanchonete\Icons\user-244.png'
+                    end>
+                  Align = Client
+                  Size.Width = 48.000000000000000000
+                  Size.Height = 48.000000000000000000
+                  Size.PlatformDefault = False
+                end
+              end
+            end
+            object LayoutTextos: TLayout
+              Align = Top
+              Position.Y = 60.000000000000000000
+              Size.Width = 387.000000000000000000
+              Size.Height = 101.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              object lbLogin: TLabel
+                Align = Top
+                StyledSettings = [Family]
+                Margins.Bottom = 8.000000000000000000
+                Size.Width = 387.000000000000000000
+                Size.Height = 41.000000000000000000
+                Size.PlatformDefault = False
+                TextSettings.Font.Size = 25.000000000000000000
+                TextSettings.Font.StyleExt = {00070000000000000004000000}
+                TextSettings.HorzAlign = Center
+                Text = 'Login'
+                TabOrder = 0
+              end
+              object lbInfo: TLabel
+                Align = Top
+                StyledSettings = [Family, Style]
+                Position.Y = 49.000000000000000000
+                Size.Width = 387.000000000000000000
+                Size.Height = 32.000000000000000000
+                Size.PlatformDefault = False
+                TextSettings.Font.Size = 14.000000000000000000
+                TextSettings.FontColor = xFF707070
+                TextSettings.HorzAlign = Center
+                Text = 'Informe as credenciais para acessar o sistema'
+                TabOrder = 1
+              end
+              object Line1: TLine
+                Align = MostBottom
+                LineType = Bottom
+                Position.Y = 100.000000000000000000
+                Size.Width = 387.000000000000000000
+                Size.Height = 1.000000000000000000
+                Size.PlatformDefault = False
+                Stroke.Color = xFFC1C1C1
+              end
+            end
+            object LayoutBotoes: TLayout
+              Align = Bottom
+              Position.Y = 453.000000000000000000
+              Size.Width = 387.000000000000000000
+              Size.Height = 50.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              object recBtLogin: TRectangle
+                Align = Center
+                Fill.Color = xFF004EA4
+                Size.Width = 240.000000000000000000
+                Size.Height = 45.000000000000000000
+                Size.PlatformDefault = False
+                Stroke.Kind = None
+                Stroke.Thickness = 0.500000000000000000
+                XRadius = 5.000000000000000000
+                YRadius = 5.000000000000000000
+                OnClick = recBtLoginClick
+                object LBBtnFechar: TLabel
+                  Align = Contents
+                  StyledSettings = [Family]
+                  Locked = True
+                  Size.Width = 240.000000000000000000
+                  Size.Height = 45.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 14.000000000000000000
+                  TextSettings.Font.StyleExt = {00070000000000000004000000}
+                  TextSettings.FontColor = claWhite
+                  TextSettings.HorzAlign = Center
+                  Text = 'Entrar'
+                end
+                object GlowBTFechar: TGlowEffect
+                  Softness = 0.300000011920929000
+                  GlowColor = claBlack
+                  Opacity = 0.899999976158142100
+                  Enabled = False
+                end
+                object ShadowBTFechar: TShadowEffect
+                  Distance = 3.000000000000000000
+                  Direction = 80.000000000000000000
+                  Softness = 0.200000002980232200
+                  Opacity = 0.899999976158142100
+                  ShadowColor = claBlack
+                  Enabled = False
+                end
+              end
+            end
+            object layDados: TLayout
+              Align = Client
+              Padding.Left = 10.000000000000000000
+              Padding.Top = 10.000000000000000000
+              Padding.Right = 10.000000000000000000
+              Padding.Bottom = 10.000000000000000000
+              Size.Width = 387.000000000000000000
+              Size.Height = 292.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 3
+              object layUser: TLayout
+                Align = Top
+                Position.X = 10.000000000000000000
+                Position.Y = 10.000000000000000000
+                Size.Width = 367.000000000000000000
+                Size.Height = 95.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 1
+                object lbUsuario: TLabel
+                  Align = Top
+                  StyledSettings = [Family, FontColor]
+                  Size.Width = 367.000000000000000000
+                  Size.Height = 17.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 20.000000000000000000
+                  TextSettings.Font.StyleExt = {00070000000000000004000000}
+                  Text = 'Usu'#225'rio'
+                  TabOrder = 0
+                end
+                object recUser: TRectangle
+                  Align = Top
+                  Fill.Kind = None
+                  Margins.Top = 10.000000000000000000
+                  Position.Y = 27.000000000000000000
+                  Size.Width = 367.000000000000000000
+                  Size.Height = 50.000000000000000000
+                  Size.PlatformDefault = False
+                  Stroke.Color = xFFB7B7B7
+                  XRadius = 5.000000000000000000
+                  YRadius = 5.000000000000000000
+                  object edUser: TEdit
+                    Touch.InteractiveGestures = [LongTap, DoubleTap]
+                    Align = Client
+                    StyleLookup = 'transparentedit'
+                    TabOrder = 0
+                    TextSettings.Font.Size = 16.000000000000000000
+                    Size.Width = 316.000000000000000000
+                    Size.Height = 50.000000000000000000
+                    Size.PlatformDefault = False
+                    TextPrompt = 'Digite o usuario'
+                    StyledSettings = [Family, Style, FontColor]
+                    OnKeyUp = edUserKeyUp
+                  end
+                  object lbIConUser: TLabel
+                    Align = Left
+                    StyledSettings = [Family, Style, FontColor]
+                    Margins.Left = 10.000000000000000000
+                    Position.X = 10.000000000000000000
+                    Size.Width = 41.000000000000000000
+                    Size.Height = 50.000000000000000000
+                    Size.PlatformDefault = False
+                    TextSettings.Font.Size = 20.000000000000000000
+                    Text = #55357#56420
+                    TabOrder = 1
+                  end
+                end
+              end
+              object LaySenha: TLayout
+                Align = Top
+                Position.X = 10.000000000000000000
+                Position.Y = 105.000000000000000000
+                Size.Width = 367.000000000000000000
+                Size.Height = 95.000000000000000000
+                Size.PlatformDefault = False
+                TabOrder = 0
+                object lbSenha: TLabel
+                  Align = Top
+                  StyledSettings = [Family, FontColor]
+                  Size.Width = 367.000000000000000000
+                  Size.Height = 17.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 20.000000000000000000
+                  TextSettings.Font.StyleExt = {00070000000000000004000000}
+                  Text = 'Senha'
+                  TabOrder = 0
+                end
+                object recSenha: TRectangle
+                  Align = Top
+                  Fill.Kind = None
+                  Margins.Top = 10.000000000000000000
+                  Position.Y = 27.000000000000000000
+                  Size.Width = 367.000000000000000000
+                  Size.Height = 50.000000000000000000
+                  Size.PlatformDefault = False
+                  Stroke.Color = xFFB7B7B7
+                  XRadius = 5.000000000000000000
+                  YRadius = 5.000000000000000000
+                  object edSenha: TEdit
+                    Touch.InteractiveGestures = [LongTap, DoubleTap]
+                    Align = Client
+                    StyleLookup = 'transparentedit'
+                    TabOrder = 0
+                    Password = True
+                    TextSettings.Font.Size = 16.000000000000000000
+                    Size.Width = 316.000000000000000000
+                    Size.Height = 50.000000000000000000
+                    Size.PlatformDefault = False
+                    TextPrompt = 'Digite a Senha'
+                    StyledSettings = [Family, Style, FontColor]
+                    OnKeyUp = edSenhaKeyUp
+                  end
+                  object lbIconSenha: TLabel
+                    Align = Left
+                    StyledSettings = [Family, Style, FontColor]
+                    Margins.Left = 10.000000000000000000
+                    Position.X = 10.000000000000000000
+                    Size.Width = 41.000000000000000000
+                    Size.Height = 50.000000000000000000
+                    Size.PlatformDefault = False
+                    TextSettings.Font.Size = 20.000000000000000000
+                    Text = #55357#56797#65039
+                    TabOrder = 1
+                  end
+                end
+              end
+              object lbErro: TLabel
+                Align = Center
+                StyledSettings = [Family, Style, FontColor]
+                Size.Width = 408.000000000000000000
+                Size.Height = 68.000000000000000000
+                Size.PlatformDefault = False
+                TextSettings.Font.Size = 16.000000000000000000
+                TextSettings.HorzAlign = Center
+                TabOrder = 2
+              end
+            end
+          end
+          object GlowEffect1: TGlowEffect
+            Softness = 0.300000011920929000
+            GlowColor = claBlack
+            Opacity = 0.899999976158142100
+          end
+        end
+      end
+    end
+  end
+end

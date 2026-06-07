@@ -1,0 +1,219 @@
+inherited FrameBusca: TFrameBusca
+  Size.Width = 668.000000000000000000
+  Size.Height = 544.000000000000000000
+  object LayoutFundo: TLayout
+    Align = Contents
+    Size.Width = 668.000000000000000000
+    Size.Height = 544.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object RectangleFundoEscuro: TRectangle
+      Align = Contents
+      Cursor = crHandPoint
+      Fill.Color = x80000000
+      Size.Width = 668.000000000000000000
+      Size.Height = 544.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      OnClick = RectangleFundoEscuroClick
+    end
+    object RectangleCard: TRectangle
+      Align = Center
+      Fill.Color = claWhite
+      Size.Width = 480.000000000000000000
+      Size.Height = 520.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 16.000000000000000000
+      YRadius = 16.000000000000000000
+      object recHeader: TRectangle
+        Align = Top
+        Corners = [TopLeft, TopRight]
+        Fill.Color = xFF004EA4
+        Size.Width = 480.000000000000000000
+        Size.Height = 56.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        XRadius = 16.000000000000000000
+        YRadius = 16.000000000000000000
+        object lbTitulo: TLabel
+          Align = Contents
+          StyledSettings = [Family]
+          Margins.Left = 20.000000000000000000
+          Size.Width = 460.000000000000000000
+          Size.Height = 56.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 17.000000000000000000
+          TextSettings.Font.StyleExt = {00070000000000000004000000}
+          TextSettings.FontColor = claWhite
+          Text = 'Buscar'
+          TabOrder = 0
+        end
+      end
+      object layCorpo: TLayout
+        Align = Client
+        Padding.Left = 16.000000000000000000
+        Padding.Top = 12.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Padding.Bottom = 12.000000000000000000
+        Size.Width = 480.000000000000000000
+        Size.Height = 396.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 1
+        object recBusca: TRectangle
+          Align = Top
+          Fill.Kind = None
+          Position.X = 16.000000000000000000
+          Position.Y = 12.000000000000000000
+          Size.Width = 448.000000000000000000
+          Size.Height = 45.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Color = xFFB7B7B7
+          XRadius = 5.000000000000000000
+          YRadius = 5.000000000000000000
+          object lbIconBusca: TLabel
+            Align = Left
+            StyledSettings = [Family, Style, FontColor]
+            Margins.Left = 10.000000000000000000
+            Position.X = 10.000000000000000000
+            Size.Width = 32.000000000000000000
+            Size.Height = 45.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 18.000000000000000000
+            Text = #55357#56590
+            TabOrder = 0
+          end
+          object edBusca: TEdit
+            Touch.InteractiveGestures = [LongTap, DoubleTap]
+            Align = Client
+            StyleLookup = 'transparentedit'
+            TabOrder = 1
+            TextSettings.Font.Size = 16.000000000000000000
+            Size.Width = 406.000000000000000000
+            Size.Height = 45.000000000000000000
+            Size.PlatformDefault = False
+            TextPrompt = 'Digite para filtrar...'
+            OnChangeTracking = edBuscaChangeTracking
+          end
+        end
+        object ListBoxItens: TListBox
+          Align = Client
+          Margins.Top = 12.000000000000000000
+          Size.Width = 448.000000000000000000
+          Size.Height = 271.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 1
+          DisableFocusEffect = True
+          DefaultItemStyles.ItemStyle = ''
+          DefaultItemStyles.GroupHeaderStyle = ''
+          DefaultItemStyles.GroupFooterStyle = ''
+          MultiSelectStyle = Default
+          ShowCheckboxes = True
+          OnItemClick = ListBoxItensItemClick
+          Viewport.Width = 444.000000000000000000
+          Viewport.Height = 267.000000000000000000
+        end
+        object recHeaderLista: TRectangle
+          Align = Top
+          Fill.Color = xFFE8E8E8
+          Margins.Top = 12.000000000000000000
+          Position.X = 16.000000000000000000
+          Position.Y = 69.000000000000000000
+          Size.Width = 448.000000000000000000
+          Size.Height = 32.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          XRadius = 4.000000000000000000
+          YRadius = 4.000000000000000000
+          object lbColNome: TLabel
+            Align = Left
+            StyledSettings = [Family, FontColor]
+            Margins.Left = 12.000000000000000000
+            Position.X = 12.000000000000000000
+            Size.Width = 133.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 13.000000000000000000
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'Nome'
+            TabOrder = 0
+          end
+          object lbColValor: TLabel
+            Align = Left
+            StyledSettings = [Family, FontColor]
+            Margins.Right = 12.000000000000000000
+            Position.X = 145.000000000000000000
+            Size.Width = 120.000000000000000000
+            Size.Height = 32.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 13.000000000000000000
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'Valor'
+            TabOrder = 1
+          end
+        end
+      end
+      object layBotoes: TLayout
+        Align = Bottom
+        Padding.Left = 16.000000000000000000
+        Padding.Right = 16.000000000000000000
+        Padding.Bottom = 16.000000000000000000
+        Position.Y = 452.000000000000000000
+        Size.Width = 480.000000000000000000
+        Size.Height = 68.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 2
+        object recBtnConfirmar: TRectangle
+          Align = Right
+          Fill.Color = xFF1F9D55
+          Margins.Left = 10.000000000000000000
+          Margins.Right = 10.000000000000000000
+          Position.X = 154.000000000000000000
+          Size.Width = 150.000000000000000000
+          Size.Height = 52.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          XRadius = 5.000000000000000000
+          YRadius = 5.000000000000000000
+          OnClick = recBtnConfirmarClick
+          object lbBtnConfirmar: TLabel
+            Align = Contents
+            StyledSettings = [Family]
+            Locked = True
+            Size.Width = 150.000000000000000000
+            Size.Height = 52.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 15.000000000000000000
+            TextSettings.FontColor = claWhite
+            TextSettings.HorzAlign = Center
+            Text = 'Confirmar'
+          end
+        end
+        object recBtnCancelar: TRectangle
+          Align = Right
+          Fill.Color = xFF6C757D
+          Position.X = 314.000000000000000000
+          Size.Width = 150.000000000000000000
+          Size.Height = 52.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          XRadius = 5.000000000000000000
+          YRadius = 5.000000000000000000
+          OnClick = recBtnCancelarClick
+          object lbBtnCancelar: TLabel
+            Align = Contents
+            StyledSettings = [Family]
+            Locked = True
+            Size.Width = 150.000000000000000000
+            Size.Height = 52.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 15.000000000000000000
+            TextSettings.FontColor = claWhite
+            TextSettings.HorzAlign = Center
+            Text = 'Cancelar'
+          end
+        end
+      end
+    end
+  end
+end

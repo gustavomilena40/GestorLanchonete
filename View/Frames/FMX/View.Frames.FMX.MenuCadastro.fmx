@@ -1,0 +1,271 @@
+inherited FrameMenuCadastro: TFrameMenuCadastro
+  Size.Width = 872.000000000000000000
+  Size.Height = 508.000000000000000000
+  object recTop: TRectangle
+    Align = Top
+    Fill.Color = xFF004EA4
+    Margins.Right = -5.000000000000000000
+    Size.Width = 877.000000000000000000
+    Size.Height = 50.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object lbTitulo: TLabel
+      Align = Left
+      StyledSettings = [Family]
+      Margins.Left = 20.000000000000000000
+      Position.X = 20.000000000000000000
+      Size.Width = 292.000000000000000000
+      Size.Height = 50.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 20.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = claWhite
+      Text = #55357#56541' Cadastros'
+      TabOrder = 0
+    end
+  end
+  object FlowLayout1: TFlowLayout
+    Align = Client
+    Margins.Left = 20.000000000000000000
+    Margins.Top = 20.000000000000000000
+    Margins.Right = 20.000000000000000000
+    Margins.Bottom = 20.000000000000000000
+    Size.Width = 832.000000000000000000
+    Size.Height = 418.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    Justify = Left
+    JustifyLastLine = Left
+    FlowDirection = LeftToRight
+    HorizontalGap = 20.000000000000000000
+    VerticalGap = 20.000000000000000000
+    object recAberturaCaixa: TRectangle
+      Align = Center
+      Fill.Color = claWhite
+      Size.Width = 200.000000000000000000
+      Size.Height = 200.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 15.000000000000000000
+      YRadius = 15.000000000000000000
+      OnClick = recAberturaCaixaClick
+      object GlowEffect1: TGlowEffect
+        Softness = 0.200000002980232200
+        GlowColor = claBlack
+        Opacity = 0.400000005960464500
+      end
+      object Circle1: TCircle
+        Align = Center
+        Fill.Color = xFF004EA4
+        Locked = True
+        HitTest = False
+        Size.Width = 49.000000000000000000
+        Size.Height = 41.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object Label1: TLabel
+          Align = Client
+          StyledSettings = [Family, Style, FontColor]
+          Locked = True
+          Size.Width = 49.000000000000000000
+          Size.Height = 41.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 20.000000000000000000
+          TextSettings.HorzAlign = Center
+          Text = #55356#57172
+          TabOrder = 0
+        end
+      end
+      object Label2: TLabel
+        Align = Bottom
+        StyledSettings = [Family, FontColor]
+        Locked = True
+        Margins.Bottom = 40.000000000000000000
+        Position.Y = 143.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 17.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 15.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        TextSettings.HorzAlign = Center
+        Text = 'PRODUTOS'
+        TabOrder = 1
+      end
+    end
+    object Rectangle3: TRectangle
+      Align = Center
+      Fill.Color = claWhite
+      Size.Width = 200.000000000000000000
+      Size.Height = 200.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 15.000000000000000000
+      YRadius = 15.000000000000000000
+      OnClick = Rectangle3Click
+      object GlowEffect2: TGlowEffect
+        Softness = 0.200000002980232200
+        GlowColor = claBlack
+        Opacity = 0.400000005960464500
+      end
+      object Circle2: TCircle
+        Align = Center
+        Fill.Color = xFF004EA4
+        Locked = True
+        HitTest = False
+        Size.Width = 49.000000000000000000
+        Size.Height = 41.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object Label3: TLabel
+          Align = Client
+          StyledSettings = [Family, Style, FontColor]
+          Locked = True
+          Size.Width = 49.000000000000000000
+          Size.Height = 41.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 20.000000000000000000
+          TextSettings.HorzAlign = Center
+          Text = #55358#56768
+          TabOrder = 0
+        end
+      end
+      object Label4: TLabel
+        Align = Bottom
+        StyledSettings = [Family, FontColor]
+        Locked = True
+        Margins.Bottom = 40.000000000000000000
+        Position.Y = 143.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 17.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 15.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        TextSettings.HorzAlign = Center
+        Text = 'INGREDIENTES'
+        TabOrder = 1
+      end
+    end
+    object Rectangle1: TRectangle
+      Align = Center
+      Fill.Color = claWhite
+      Size.Width = 200.000000000000000000
+      Size.Height = 200.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 15.000000000000000000
+      YRadius = 15.000000000000000000
+      OnClick = Rectangle1Click
+      object GlowEffect4: TGlowEffect
+        Softness = 0.200000002980232200
+        GlowColor = claBlack
+        Opacity = 0.600000023841857900
+      end
+      object Circle4: TCircle
+        Align = Center
+        Fill.Color = xFF004EA4
+        Locked = True
+        HitTest = False
+        Size.Width = 49.000000000000000000
+        Size.Height = 41.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object Label7: TLabel
+          Align = Client
+          StyledSettings = [Family, Style, FontColor]
+          Locked = True
+          Size.Width = 49.000000000000000000
+          Size.Height = 41.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 20.000000000000000000
+          TextSettings.HorzAlign = Center
+          Text = #55356#57335#65039
+          TabOrder = 0
+        end
+      end
+      object Label8: TLabel
+        Align = Bottom
+        StyledSettings = [Family, FontColor]
+        Locked = True
+        Margins.Bottom = 40.000000000000000000
+        Position.Y = 143.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 17.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 15.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        TextSettings.HorzAlign = Center
+        Text = 'CATEGORIAS'
+        TabOrder = 1
+      end
+      object ShadowEffect2: TShadowEffect
+        Distance = 3.000000000000000000
+        Direction = 45.000000000000000000
+        Softness = 0.300000011920929000
+        Opacity = 0.600000023841857900
+        ShadowColor = claBlack
+        Enabled = False
+      end
+    end
+    object Rectangle4: TRectangle
+      Align = Center
+      Fill.Color = claWhite
+      Size.Width = 200.000000000000000000
+      Size.Height = 200.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 15.000000000000000000
+      YRadius = 15.000000000000000000
+      OnClick = Rectangle4Click
+      object GlowEffect3: TGlowEffect
+        Softness = 0.200000002980232200
+        GlowColor = claBlack
+        Opacity = 0.600000023841857900
+      end
+      object Circle3: TCircle
+        Align = Center
+        Fill.Color = xFF004EA4
+        Locked = True
+        HitTest = False
+        Size.Width = 49.000000000000000000
+        Size.Height = 41.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        object Label5: TLabel
+          Align = Client
+          StyledSettings = [Family, Style, FontColor]
+          Locked = True
+          Size.Width = 49.000000000000000000
+          Size.Height = 41.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 20.000000000000000000
+          TextSettings.HorzAlign = Center
+          Text = #55357#56420
+          TabOrder = 0
+        end
+      end
+      object Label6: TLabel
+        Align = Bottom
+        StyledSettings = [Family, FontColor]
+        Locked = True
+        Margins.Bottom = 40.000000000000000000
+        Position.Y = 143.000000000000000000
+        Size.Width = 200.000000000000000000
+        Size.Height = 17.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 15.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        TextSettings.HorzAlign = Center
+        Text = 'USUARIOS'
+        TabOrder = 1
+      end
+      object ShadowEffect1: TShadowEffect
+        Distance = 3.000000000000000000
+        Direction = 45.000000000000000000
+        Softness = 0.300000011920929000
+        Opacity = 0.600000023841857900
+        ShadowColor = claBlack
+        Enabled = False
+      end
+    end
+  end
+end

@@ -1,0 +1,82 @@
+object FrameCardItemDashboard: TFrameCardItemDashboard
+  Align = Top
+  Size.Width = 560.000000000000000000
+  Size.Height = 48.000000000000000000
+  Size.PlatformDefault = False
+  object recCard: TRectangle
+    Align = Client
+    Fill.Color = claWhite
+    Size.Width = 560.000000000000000000
+    Size.Height = 48.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFFEEEEEE
+    XRadius = 8.000000000000000000
+    YRadius = 8.000000000000000000
+    object recPosicao: TRectangle
+      Align = Left
+      Fill.Color = xFF004EA4
+      Margins.Left = 8.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Position.X = 8.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 32.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 16.000000000000000000
+      YRadius = 16.000000000000000000
+      object lbPosicao: TLabel
+        Align = Contents
+        StyledSettings = [Family]
+        Size.Width = 32.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 14.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        TextSettings.FontColor = claWhite
+        TextSettings.HorzAlign = Center
+        Text = '1'
+      end
+    end
+    object lbNome: TLabel
+      Align = Client
+      StyledSettings = [Family, FontColor]
+      Margins.Left = 12.000000000000000000
+      Size.Width = 286.000000000000000000
+      Size.Height = 48.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 15.000000000000000000
+      Text = 'Nome do item'
+    end
+    object lbValor1: TLabel
+      Align = Right
+      StyledSettings = [Family]
+      Margins.Left = 10.000000000000000000
+      Margins.Right = 10.000000000000000000
+      Position.X = 348.000000000000000000
+      Size.Width = 80.000000000000000000
+      Size.Height = 48.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.FontColor = xFF888888
+      TextSettings.HorzAlign = Center
+      Text = '0 un'
+    end
+    object lbValor2: TLabel
+      Align = Right
+      StyledSettings = [Family]
+      Margins.Left = 10.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Position.X = 448.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 48.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.Font.StyleExt = {00070000000000000004000000}
+      TextSettings.FontColor = xFF1F9D55
+      TextSettings.HorzAlign = Center
+      Text = 'R$ 0,00'
+    end
+  end
+end

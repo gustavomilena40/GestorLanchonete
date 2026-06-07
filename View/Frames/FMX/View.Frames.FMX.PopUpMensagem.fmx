@@ -1,0 +1,179 @@
+inherited FramePopUpMensagem: TFramePopUpMensagem
+  Size.Width = 640.000000000000000000
+  Size.Height = 536.000000000000000000
+  object LayoutFundo: TLayout
+    Align = Contents
+    Size.Width = 640.000000000000000000
+    Size.Height = 536.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object RectangleFundoEscuro: TRectangle
+      Align = Contents
+      Fill.Color = x80000000
+      Size.Width = 640.000000000000000000
+      Size.Height = 536.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      OnClick = RectangleFundoEscuroClick
+      object ColorAnimationFundo: TColorAnimation
+        Duration = 0.300000011920929000
+        PropertyName = 'Fill.Color'
+        StartValue = claNull
+        StopValue = x80000000
+      end
+    end
+    object LayoutCentral: TLayout
+      Align = Center
+      Margins.Left = 20.000000000000000000
+      Margins.Right = 20.000000000000000000
+      Size.Width = 445.000000000000000000
+      Size.Height = 382.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      object VertScrollBox1: TVertScrollBox
+        Align = Client
+        Size.Width = 445.000000000000000000
+        Size.Height = 382.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Viewport.Width = 445.000000000000000000
+        Viewport.Height = 382.000000000000000000
+        object RectangleCard: TRectangle
+          Align = Client
+          Fill.Color = claWhite
+          Size.Width = 445.000000000000000000
+          Size.Height = 382.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Color = xFFE8DCC6
+          XRadius = 16.000000000000000000
+          YRadius = 16.000000000000000000
+          object LayoutConteudo: TLayout
+            Align = Client
+            Margins.Left = 24.000000000000000000
+            Margins.Top = 24.000000000000000000
+            Margins.Right = 24.000000000000000000
+            Margins.Bottom = 24.000000000000000000
+            Size.Width = 397.000000000000000000
+            Size.Height = 334.000000000000000000
+            Size.PlatformDefault = False
+            TabOrder = 0
+            object LayoutIcone: TLayout
+              Align = Top
+              Size.Width = 397.000000000000000000
+              Size.Height = 60.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 0
+              object CircleIcone: TCircle
+                Align = Center
+                Fill.Color = xFF004EA4
+                Size.Width = 48.000000000000000000
+                Size.Height = 48.000000000000000000
+                Size.PlatformDefault = False
+                Stroke.Kind = None
+                object LBIcone: TLabel
+                  Align = Contents
+                  StyledSettings = [Family, FontColor]
+                  Size.Width = 48.000000000000000000
+                  Size.Height = 48.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 24.000000000000000000
+                  TextSettings.Font.StyleExt = {00070000000000000004000000}
+                  TextSettings.FontColor = claWhite
+                  TextSettings.HorzAlign = Center
+                  Text = '!'
+                  TabOrder = 0
+                end
+              end
+            end
+            object LayoutTextos: TLayout
+              Align = Client
+              Size.Width = 397.000000000000000000
+              Size.Height = 224.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 1
+              object LbTitulo: TLabel
+                Align = Top
+                StyledSettings = [Family]
+                Margins.Bottom = 8.000000000000000000
+                Size.Width = 397.000000000000000000
+                Size.Height = 41.000000000000000000
+                Size.PlatformDefault = False
+                TextSettings.Font.Size = 25.000000000000000000
+                TextSettings.Font.StyleExt = {00070000000000000004000000}
+                TextSettings.FontColor = xFF693A1E
+                TextSettings.HorzAlign = Center
+                Text = 'T'#237'tulo da Mensagem'
+                TabOrder = 0
+              end
+              object lbMensagem: TLabel
+                Align = Client
+                StyledSettings = [Family, Style]
+                Margins.Bottom = 10.000000000000000000
+                Size.Width = 397.000000000000000000
+                Size.Height = 165.000000000000000000
+                Size.PlatformDefault = False
+                TextSettings.Font.Size = 16.000000000000000000
+                TextSettings.FontColor = xFF8B4B3C
+                TextSettings.HorzAlign = Center
+                Text = 'lbMensagem'
+                TabOrder = 1
+              end
+            end
+            object LayoutBotoes: TLayout
+              Align = Bottom
+              Position.Y = 284.000000000000000000
+              Size.Width = 397.000000000000000000
+              Size.Height = 50.000000000000000000
+              Size.PlatformDefault = False
+              TabOrder = 2
+              object RectBtnFechar: TRectangle
+                Align = Center
+                Fill.Color = xFF004EA4
+                Size.Width = 139.000000000000000000
+                Size.Height = 45.000000000000000000
+                Size.PlatformDefault = False
+                Stroke.Kind = None
+                Stroke.Thickness = 0.500000000000000000
+                XRadius = 5.000000000000000000
+                YRadius = 5.000000000000000000
+                OnClick = RectBtnFecharClick
+                object LBBtnFechar: TLabel
+                  Align = Contents
+                  StyledSettings = [Family]
+                  Locked = True
+                  Size.Width = 139.000000000000000000
+                  Size.Height = 45.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 14.000000000000000000
+                  TextSettings.Font.StyleExt = {00070000000000000004000000}
+                  TextSettings.FontColor = claWhite
+                  TextSettings.HorzAlign = Center
+                  Text = 'OK'
+                end
+                object GlowBTFechar: TGlowEffect
+                  Softness = 0.300000011920929000
+                  GlowColor = claBlack
+                  Opacity = 0.899999976158142100
+                  Enabled = False
+                end
+                object ShadowBTFechar: TShadowEffect
+                  Distance = 3.000000000000000000
+                  Direction = 80.000000000000000000
+                  Softness = 0.200000002980232200
+                  Opacity = 0.899999976158142100
+                  ShadowColor = claBlack
+                  Enabled = False
+                end
+              end
+            end
+          end
+          object GlowEffect1: TGlowEffect
+            Softness = 0.300000011920929000
+            GlowColor = claBlack
+            Opacity = 0.899999976158142100
+          end
+        end
+      end
+    end
+  end
+end

@@ -20,7 +20,19 @@ uses
   Infra.Security.Hash in 'Infra\Security\Infra.Security.Hash.pas',
   Infra.Repository.Usuario in 'Infra\Repository\Infra.Repository.Usuario.pas',
   Infra.HTTP.Controller.Auth in 'Infra\HTTP\Controller\Infra.HTTP.Controller.Auth.pas',
-  Service.Security.Auth in 'Service\Security\Service.Security.Auth.pas';
+  Service.Security.Auth in 'Service\Security\Service.Security.Auth.pas',
+  Model.Classes.Cliente in 'Model\Classes\Model.Classes.Cliente.pas',
+  Infra.Repository.Cliente in 'Infra\Repository\Infra.Repository.Cliente.pas',
+  Infra.HTTP.Controller.Cliente in 'Infra\HTTP\Controller\Infra.HTTP.Controller.Cliente.pas',
+  Model.Classes.Pedido in 'Model\Classes\Model.Classes.Pedido.pas',
+  Model.Classes.PedidoProdutoIngrediente in 'Model\Classes\Model.Classes.PedidoProdutoIngrediente.pas',
+  Model.Classes.PedidoProduto in 'Model\Classes\Model.Classes.PedidoProduto.pas',
+  Infra.Repository.Pedido in 'Infra\Repository\Infra.Repository.Pedido.pas',
+  Infra.HTTP.Controller.Pedido in 'Infra\HTTP\Controller\Infra.HTTP.Controller.Pedido.pas',
+  Infra.HTTP.Controller.Usuario in 'Infra\HTTP\Controller\Infra.HTTP.Controller.Usuario.pas',
+  Model.Classes.Dashboard in 'Model\Classes\Model.Classes.Dashboard.pas',
+  Infra.Repository.Dashboard in 'Infra\Repository\Infra.Repository.Dashboard.pas',
+  Infra.HTTP.Controller.Dashboard in 'Infra\HTTP\Controller\Infra.HTTP.Controller.Dashboard.pas';
 
 {$R *.res}
 

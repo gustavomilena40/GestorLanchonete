@@ -1,0 +1,206 @@
+inherited FrameProduto: TFrameProduto
+  Size.Width = 652.000000000000000000
+  Size.Height = 620.000000000000000000
+  OnPainting = FramePainting
+  object recFundo: TRectangle
+    Align = Contents
+    Fill.Color = x99000000
+    Size.Width = 652.000000000000000000
+    Size.Height = 620.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object recPainel: TRectangle
+      Align = Center
+      Fill.Color = claWhite
+      Margins.Left = 30.000000000000000000
+      Margins.Top = 30.000000000000000000
+      Margins.Right = 30.000000000000000000
+      Margins.Bottom = 30.000000000000000000
+      Size.Width = 569.000000000000000000
+      Size.Height = 577.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 16.000000000000000000
+      YRadius = 16.000000000000000000
+      object recFoto: TRectangle
+        Align = Top
+        Fill.Color = xFFF0F0F0
+        Size.Width = 569.000000000000000000
+        Size.Height = 200.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Kind = None
+        XRadius = 16.000000000000000000
+        YRadius = 16.000000000000000000
+        object lbSemImagem: TLabel
+          Align = Contents
+          StyledSettings = [Family]
+          Size.Width = 569.000000000000000000
+          Size.Height = 200.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 14.000000000000000000
+          TextSettings.FontColor = xFFB0B0B0
+          TextSettings.HorzAlign = Center
+          Text = 'Sem imagem'
+        end
+      end
+      object lbNome: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 16.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 216.000000000000000000
+        Size.Width = 521.000000000000000000
+        Size.Height = 30.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 20.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        TextSettings.FontColor = xFF333333
+        Text = 'Nome do produto'
+      end
+      object lbValorBase: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 2.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 248.000000000000000000
+        Size.Width = 521.000000000000000000
+        Size.Height = 24.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.FontColor = xFF1F9D55
+        Text = 'R$ 0,00'
+      end
+      object lbIngredientesTitulo: TLabel
+        Align = Top
+        StyledSettings = [Family]
+        Margins.Left = 24.000000000000000000
+        Margins.Top = 12.000000000000000000
+        Margins.Right = 24.000000000000000000
+        Position.X = 24.000000000000000000
+        Position.Y = 284.000000000000000000
+        Size.Width = 521.000000000000000000
+        Size.Height = 22.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.Font.Size = 15.000000000000000000
+        TextSettings.Font.StyleExt = {00070000000000000004000000}
+        TextSettings.FontColor = xFF666666
+        Text = 'Adicionais'
+      end
+      object scrollIngredientes: TVertScrollBox
+        Align = Client
+        Margins.Left = 16.000000000000000000
+        Margins.Top = 6.000000000000000000
+        Margins.Right = 16.000000000000000000
+        Margins.Bottom = 6.000000000000000000
+        Size.Width = 537.000000000000000000
+        Size.Height = 145.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Viewport.Width = 537.000000000000000000
+        Viewport.Height = 145.000000000000000000
+      end
+      object recRodape: TRectangle
+        Align = Bottom
+        Fill.Color = claWhite
+        Position.Y = 463.000000000000000000
+        Size.Width = 569.000000000000000000
+        Size.Height = 114.000000000000000000
+        Size.PlatformDefault = False
+        Stroke.Color = xFFEEEEEE
+        object layTotal: TLayout
+          Align = Top
+          Padding.Left = 24.000000000000000000
+          Padding.Right = 24.000000000000000000
+          Size.Width = 569.000000000000000000
+          Size.Height = 44.000000000000000000
+          Size.PlatformDefault = False
+          object lbTotalLabel: TLabel
+            Align = Left
+            StyledSettings = [Family]
+            Position.X = 24.000000000000000000
+            Size.Width = 100.000000000000000000
+            Size.Height = 44.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 16.000000000000000000
+            TextSettings.FontColor = xFF666666
+            Text = 'Total'
+          end
+          object lbTotal: TLabel
+            Align = Right
+            StyledSettings = [Family]
+            Position.X = 421.000000000000000000
+            Size.Width = 124.000000000000000000
+            Size.Height = 44.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 20.000000000000000000
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            TextSettings.FontColor = xFF333333
+            TextSettings.HorzAlign = Trailing
+            Text = 'R$ 0,00'
+          end
+        end
+        object layBotoes: TLayout
+          Align = Client
+          Padding.Left = 24.000000000000000000
+          Padding.Top = 6.000000000000000000
+          Padding.Right = 24.000000000000000000
+          Padding.Bottom = 16.000000000000000000
+          Size.Width = 569.000000000000000000
+          Size.Height = 70.000000000000000000
+          Size.PlatformDefault = False
+          object recBtnCancelar: TRectangle
+            Align = Left
+            Fill.Color = xFF6C757D
+            Position.X = 24.000000000000000000
+            Position.Y = 6.000000000000000000
+            Size.Width = 140.000000000000000000
+            Size.Height = 48.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 8.000000000000000000
+            YRadius = 8.000000000000000000
+            OnClick = recBtnCancelarClick
+            object lbBtnCancelar: TLabel
+              Align = Contents
+              StyledSettings = [Family]
+              Locked = True
+              Size.Width = 140.000000000000000000
+              Size.Height = 48.000000000000000000
+              Size.PlatformDefault = False
+              TextSettings.FontColor = claWhite
+              TextSettings.HorzAlign = Center
+              Text = 'Cancelar'
+            end
+          end
+          object recBtnConfirmar: TRectangle
+            Align = Client
+            Fill.Color = xFF1F9D55
+            Margins.Left = 12.000000000000000000
+            Size.Width = 369.000000000000000000
+            Size.Height = 48.000000000000000000
+            Size.PlatformDefault = False
+            Stroke.Kind = None
+            XRadius = 8.000000000000000000
+            YRadius = 8.000000000000000000
+            OnClick = recBtnConfirmarClick
+            object lbBtnConfirmar: TLabel
+              Align = Contents
+              StyledSettings = [Family]
+              Locked = True
+              Size.Width = 369.000000000000000000
+              Size.Height = 48.000000000000000000
+              Size.PlatformDefault = False
+              TextSettings.FontColor = claWhite
+              TextSettings.HorzAlign = Center
+              Text = 'Adicionar ao carrinho'
+            end
+          end
+        end
+      end
+    end
+  end
+end

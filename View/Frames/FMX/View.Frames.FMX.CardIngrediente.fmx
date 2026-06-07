@@ -1,0 +1,67 @@
+object FrameCardIngrediente: TFrameCardIngrediente
+  Align = Top
+  Size.Width = 400.000000000000000000
+  Size.Height = 60.000000000000000000
+  Size.PlatformDefault = False
+  object recCard: TRectangle
+    Align = Client
+    Fill.Color = claWhite
+    Size.Width = 400.000000000000000000
+    Size.Height = 60.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Color = xFFE0E0E0
+    XRadius = 10.000000000000000000
+    YRadius = 10.000000000000000000
+    object lbNome: TLabel
+      Align = Left
+      StyledSettings = [Family]
+      Margins.Left = 16.000000000000000000
+      Position.X = 16.000000000000000000
+      Size.Width = 180.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.FontColor = xFF333333
+      Text = 'Ingrediente'
+    end
+    object lbValor: TLabel
+      Align = Right
+      StyledSettings = [Family]
+      Margins.Right = 12.000000000000000000
+      Position.X = 278.000000000000000000
+      Size.Width = 70.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.FontColor = xFF1F9D55
+      TextSettings.HorzAlign = Trailing
+      Text = '+ R$ 0,00'
+    end
+    object recCheck: TRectangle
+      Align = Right
+      Fill.Color = xFFD0D0D0
+      HitTest = False
+      Margins.Top = 16.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Margins.Bottom = 16.000000000000000000
+      Position.X = 360.000000000000000000
+      Position.Y = 16.000000000000000000
+      Size.Width = 28.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      Stroke.Kind = None
+      XRadius = 14.000000000000000000
+      YRadius = 14.000000000000000000
+      object lbCheck: TLabel
+        Align = Contents
+        StyledSettings = [Family]
+        Size.Width = 28.000000000000000000
+        Size.Height = 28.000000000000000000
+        Size.PlatformDefault = False
+        TextSettings.FontColor = claWhite
+        TextSettings.HorzAlign = Center
+        Text = '+'
+      end
+    end
+  end
+end

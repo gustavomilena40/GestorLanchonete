@@ -25,11 +25,11 @@ uses
 
 class procedure TCategoriaController.RegisterRoutes;
 begin
-  THorse.Get   ('/categorias',     GetAll);
-  THorse.Get   ('/categorias/:id', GetById);
-  THorse.Post  ('/categorias',     Create);
-  THorse.Put   ('/categorias/:id', Update);
-  THorse.Delete('/categorias/:id', Delete);
+  THorse.Get   ('/categoria',     GetAll);
+  THorse.Get   ('/categoria/:id', GetById);
+  THorse.Post  ('/categoria',     Create);
+  THorse.Put   ('/categoria/:id', Update);
+  THorse.Delete('/categoria/:id', Delete);
 end;
 
 class procedure TCategoriaController.GetAll(Req: THorseRequest; Res: THorseResponse);
@@ -110,8 +110,20 @@ var
 begin
   Repo := TCategoriaRepository.Create;
   try
+    try
     Repo.Delete(Req.Params['id'].ToInteger);
     Res.Send('{"message":"Categoria excluída"}').Status(200);
+    except
+      on E: Exception do
+      begin
+              // FK ou outro erro de exclusao -> mensagem amigavel
+        if Pos('FOREIGN KEY', UpperCase(E.Message)) > 0 then
+          Res.Send('{"error":"Nao e possivel excluir: ingrediente em uso em produtos ou pedidos."}').Status(409)
+        else
+          Res.Send(Format('{"error":"%s"}', [E.Message])).Status(400);
+      end;
+
+    end;
   finally
     Repo.Free;
   end;

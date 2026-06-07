@@ -10,6 +10,7 @@ type
   public
     constructor Create;
     function Insert(AObj: TUsuario): Integer;
+    procedure Update(AObj: TUsuario);
     function BuscarPorLogin(const ALogin: string): TUsuario;
   end;
 
@@ -38,6 +39,19 @@ begin
   FDM.FQuery.Open;
   Result := FDM.FQuery.FieldByName('id').AsInteger;
   FDM.FQuery.Close;
+end;
+
+procedure TUsuarioRepository.Update(AObj: TUsuario);
+begin
+ FDM.FQuery.SQL.Text :=
+    'UPDATE usuarios SET nome = :nome, login = :login, senha = :senha, perfil = :perfil ' +
+    'WHERE id = :id';
+  FDM.FQuery.ParamByName('nome').AsString   := AObj.Nome;
+  FDM.FQuery.ParamByName('login').AsString  := AObj.Login;
+  FDM.FQuery.ParamByName('senha').AsString  := AObj.Senha;   // ja vem hasheada do controller
+  FDM.FQuery.ParamByName('perfil').AsString := AObj.Perfil;
+  FDM.FQuery.ParamByName('id').AsInteger    := AObj.Id;
+  FDM.FQuery.ExecSQL;
 end;
 
 function TUsuarioRepository.BuscarPorLogin(const ALogin: string): TUsuario;
