@@ -124,7 +124,7 @@ inherited FramePedido: TFramePedido
             TextSettings.Font.StyleExt = {00070000000000000004000000}
             TextSettings.FontColor = claWhite
             TextSettings.HorzAlign = Center
-            Text = 'Novo Pedido'
+            Text = 'Novo Pedido (F1)'
           end
         end
       end
@@ -236,8 +236,6 @@ inherited FramePedido: TFramePedido
             end
             object layTotal: TLayout
               Align = Top
-              Padding.Left = 16.000000000000000000
-              Padding.Right = 16.000000000000000000
               Position.Y = 1.000000000000000000
               Size.Width = 288.000000000000000000
               Size.Height = 32.000000000000000000
@@ -247,7 +245,7 @@ inherited FramePedido: TFramePedido
                 Align = Left
                 StyledSettings = [Family, FontColor]
                 Margins.Left = 16.000000000000000000
-                Position.X = 32.000000000000000000
+                Position.X = 16.000000000000000000
                 Size.Width = 100.000000000000000000
                 Size.Height = 32.000000000000000000
                 Size.PlatformDefault = False
@@ -258,16 +256,28 @@ inherited FramePedido: TFramePedido
               object lbTotal: TLabel
                 Align = Right
                 StyledSettings = [Family, FontColor]
-                Margins.Right = 16.000000000000000000
-                Position.X = 156.000000000000000000
-                Size.Width = 100.000000000000000000
+                Margins.Right = 5.000000000000000000
+                Position.X = 160.000000000000000000
+                Size.Width = 123.000000000000000000
                 Size.Height = 32.000000000000000000
                 Size.PlatformDefault = False
                 TextSettings.Font.Size = 18.000000000000000000
                 TextSettings.Font.StyleExt = {00070000000000000004000000}
-                TextSettings.HorzAlign = Trailing
                 Text = 'R$ 0,00'
                 TabOrder = 1
+                object lbDolar: TLabel
+                  Align = MostRight
+                  StyledSettings = [Family, Style, FontColor]
+                  HitTest = True
+                  Position.X = 95.000000000000000000
+                  Size.Width = 28.000000000000000000
+                  Size.Height = 32.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 20.000000000000000000
+                  Text = #55357#56498
+                  TabOrder = 0
+                  OnClick = lbDolarClick
+                end
               end
             end
             object recConfirmar: TRectangle
@@ -296,13 +306,13 @@ inherited FramePedido: TFramePedido
                 TextSettings.Font.StyleExt = {00070000000000000004000000}
                 TextSettings.FontColor = claWhite
                 TextSettings.HorzAlign = Center
-                Text = 'Gravar Pedido'
+                Text = 'Gravar Pedido (F6)'
               end
             end
             object layDesconto: TLayout
               Align = Top
               Padding.Left = 16.000000000000000000
-              Padding.Right = 16.000000000000000000
+              Padding.Right = 5.000000000000000000
               Position.Y = 33.000000000000000000
               Size.Width = 288.000000000000000000
               Size.Height = 22.000000000000000000
@@ -311,8 +321,7 @@ inherited FramePedido: TFramePedido
               object lbTituloDesconto: TLabel
                 Align = Left
                 StyledSettings = [Family]
-                Margins.Left = 16.000000000000000000
-                Position.X = 32.000000000000000000
+                Position.X = 16.000000000000000000
                 Size.Width = 100.000000000000000000
                 Size.Height = 22.000000000000000000
                 Size.PlatformDefault = False
@@ -324,20 +333,18 @@ inherited FramePedido: TFramePedido
               object lbVLDesconto: TLabel
                 Align = Right
                 StyledSettings = [Family]
-                Margins.Right = 16.000000000000000000
-                Position.X = 156.000000000000000000
-                Size.Width = 100.000000000000000000
+                Position.X = 160.000000000000000000
+                Size.Width = 123.000000000000000000
                 Size.Height = 22.000000000000000000
                 Size.PlatformDefault = False
                 TextSettings.Font.Size = 14.000000000000000000
                 TextSettings.Font.StyleExt = {00070000000000000004000000}
                 TextSettings.FontColor = claRed
-                TextSettings.HorzAlign = Trailing
                 Text = 'R$ 0,00'
                 TabOrder = 1
               end
             end
-            object Rectangle3: TRectangle
+            object recBtPagar: TRectangle
               Align = Bottom
               Fill.Color = xFF1F9D55
               Margins.Left = 16.000000000000000000
@@ -351,7 +358,7 @@ inherited FramePedido: TFramePedido
               Stroke.Kind = None
               XRadius = 8.000000000000000000
               YRadius = 8.000000000000000000
-              OnClick = Rectangle3Click
+              OnClick = recBtPagarClick
               object Label3: TLabel
                 Align = Contents
                 StyledSettings = [Family]
@@ -363,7 +370,7 @@ inherited FramePedido: TFramePedido
                 TextSettings.Font.StyleExt = {00070000000000000004000000}
                 TextSettings.FontColor = claWhite
                 TextSettings.HorzAlign = Center
-                Text = 'Pagar Pedido'
+                Text = 'Pagar Pedido (F7)'
               end
             end
           end
@@ -394,7 +401,7 @@ inherited FramePedido: TFramePedido
             TextSettings.Font.StyleExt = {00070000000000000004000000}
             TextSettings.FontColor = claWhite
             TextSettings.HorzAlign = Center
-            Text = 'Consultar Pedidos'
+            Text = 'Consultar Pedidos (F4)'
           end
         end
       end
@@ -445,7 +452,7 @@ inherited FramePedido: TFramePedido
                 Size.Width = 644.000000000000000000
                 Size.Height = 36.000000000000000000
                 Size.PlatformDefault = False
-                TextPrompt = 'Buscar produto...'
+                TextPrompt = 'Buscar produto... (F5)'
                 OnChangeTracking = edBuscaChangeTracking
               end
             end
@@ -502,7 +509,7 @@ inherited FramePedido: TFramePedido
                 Size.PlatformDefault = False
                 TextSettings.FontColor = claWhite
                 TextSettings.HorzAlign = Center
-                Text = 'Buscar'
+                Text = 'Buscar (F3)'
               end
             end
             object edNomeCliente: TEdit
@@ -510,10 +517,12 @@ inherited FramePedido: TFramePedido
               Align = Left
               StyleLookup = 'transparentedit'
               TabOrder = 1
+              Position.X = 10.000000000000000000
+              Margins.Left = 10.000000000000000000
               Size.Width = 289.000000000000000000
               Size.Height = 35.000000000000000000
               Size.PlatformDefault = False
-              TextPrompt = 'Nome do cliente'
+              TextPrompt = 'Nome do cliente (F2)'
               object Line2: TLine
                 Align = Right
                 LineType = Right
@@ -531,7 +540,7 @@ inherited FramePedido: TFramePedido
               TabOrder = 0
               KeyboardType = PhonePad
               MaxLength = 11
-              Size.Width = 253.000000000000000000
+              Size.Width = 243.000000000000000000
               Size.Height = 35.000000000000000000
               Size.PlatformDefault = False
               TextPrompt = 'Telefone'

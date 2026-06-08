@@ -10,17 +10,17 @@ uses
 
 type
   TFrameMenuCadastro = class(TFrameBase)
-    recAberturaCaixa: TRectangle;
+    recProdutos: TRectangle;
     GlowEffect1: TGlowEffect;
     Circle1: TCircle;
     Label1: TLabel;
     Label2: TLabel;
-    Rectangle3: TRectangle;
+    recIngredientes: TRectangle;
     GlowEffect2: TGlowEffect;
     Circle2: TCircle;
     Label3: TLabel;
     Label4: TLabel;
-    Rectangle4: TRectangle;
+    recUsuarios: TRectangle;
     GlowEffect3: TGlowEffect;
     Circle3: TCircle;
     Label5: TLabel;
@@ -29,19 +29,21 @@ type
     recTop: TRectangle;
     lbTitulo: TLabel;
     FlowLayout1: TFlowLayout;
-    Rectangle1: TRectangle;
+    recCategorias: TRectangle;
     GlowEffect4: TGlowEffect;
     Circle4: TCircle;
     Label7: TLabel;
     Label8: TLabel;
     ShadowEffect2: TShadowEffect;
-    procedure Rectangle3Click(Sender: TObject);
-    procedure Rectangle1Click(Sender: TObject);
-    procedure Rectangle4Click(Sender: TObject);
-    procedure recAberturaCaixaClick(Sender: TObject);
+    procedure recIngredientesClick(Sender: TObject);
+    procedure recCategoriasClick(Sender: TObject);
+    procedure recUsuariosClick(Sender: TObject);
+    procedure recProdutosClick(Sender: TObject);
   private
+
     { Private declarations }
   public
+      procedure iniciar; override;
     { Public declarations }
   end;
 
@@ -50,30 +52,39 @@ var
 
 implementation
 uses
-Service.Navigation.Manager;
+Service.Navigation.Manager, Service.Security.Sessao;
 
 {$R *.fmx}
 
-procedure TFrameMenuCadastro.recAberturaCaixaClick(Sender: TObject);
+procedure TFrameMenuCadastro.iniciar;
+begin
+  inherited;
+  if TSessao.Instancia.EhGerente then
+  begin
+     recUsuarios.Visible := false;
+  end;
+end;
+
+procedure TFrameMenuCadastro.recProdutosClick(Sender: TObject);
 begin
   inherited;
  TNavigationManager.IrParaCadastroProduto;
 
 end;
 
-procedure TFrameMenuCadastro.Rectangle1Click(Sender: TObject);
+procedure TFrameMenuCadastro.recCategoriasClick(Sender: TObject);
 begin
   inherited;
  TNavigationManager.IrParaCadastroCategoria;
 end;
 
-procedure TFrameMenuCadastro.Rectangle3Click(Sender: TObject);
+procedure TFrameMenuCadastro.recIngredientesClick(Sender: TObject);
 begin
   inherited;
   TNavigationManager.IrParaCadastroIngrediente;
 end;
 
-procedure TFrameMenuCadastro.Rectangle4Click(Sender: TObject);
+procedure TFrameMenuCadastro.recUsuariosClick(Sender: TObject);
 begin
   inherited;
   TNavigationManager.IrParaCadastroUsuario;

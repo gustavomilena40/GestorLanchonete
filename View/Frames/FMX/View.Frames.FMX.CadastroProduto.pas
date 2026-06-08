@@ -265,15 +265,14 @@ end;
 
 procedure TFrameCadastroProduto.swPrecoManualSwitch(Sender: TObject);
 begin
-swPrecoManual.IsChecked := not swPrecoManual.IsChecked;
   AtualizarVisibilidadeValor;
   AtualizarValorCalculado;
 end;
 
 procedure TFrameCadastroProduto.AtualizarVisibilidadeValor;
 begin
-  // preço manual ON -> mostra/habilita o campo valor; OFF -> esconde (preço vem dos ingredientes)
   layValor.enabled := swPrecoManual.IsChecked;
+  edValor.Text:='';
 end;
 
 { Form }
@@ -361,6 +360,7 @@ end;
 procedure TFrameCadastroProduto.recBtnNovoClick(Sender: TObject);
 begin
   LimparForm;
+  swPrecoManual.IsChecked :=true;
 end;
 
 procedure TFrameCadastroProduto.recBtnRemoverIngClick(Sender: TObject);

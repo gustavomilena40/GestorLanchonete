@@ -210,7 +210,10 @@ var
 begin
   LNome := edNomeCliente.Text.Trim;
   if LNome = '' then
-    Exit;
+  begin
+    TCacheManager.Carrinho.SetCliente(TCacheManager.Clientes.BuscarPorId(1));
+    exit;
+  end;
 
   LNovo := TCliente.Create;
   try

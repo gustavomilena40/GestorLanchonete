@@ -17,14 +17,21 @@ type
     recIcon: TRectangle;
     Image1: TImage;
     recFrame: TRectangle;
-    Rectangle1: TRectangle;
+    recRElatorios: TRectangle;
     Label1: TLabel;
     procedure FormShow(Sender: TObject);
     procedure recCadastroClick(Sender: TObject);
     procedure recPedidoClick(Sender: TObject);
-    procedure Rectangle1Click(Sender: TObject);
+    procedure recRElatoriosClick(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure FormKeyDown(Sender: TObject; var Key: Word; var KeyChar: WideChar;
+      Shift: TShiftState);
+
   private
+    FRecSelecionado:TRectangle;
     procedure AplicarPermissoes;
+    procedure SelecionaRec(Sender: TObject);
+
     { Private declarations }
   public
     { Public declarations }
@@ -36,13 +43,28 @@ var
 implementation
 uses
 Service.Navigation.Manager,Infra.Navigation.Controller,
-Service.Security.Sessao;
+Service.Security.Sessao,
+Infra.Messaging.Atalho, System.Messaging;
 
 {$R *.fmx}
 
 
+procedure TFormMainGestor.Button1Click(Sender: TObject);
+begin
+strtoint('a');
+end;
+
+procedure TFormMainGestor.FormKeyDown(Sender: TObject; var Key: Word;
+  var KeyChar: WideChar; Shift: TShiftState);
+begin
+  TMessageManager.DefaultManager.SendMessage(Self,
+    TAtalhoMessage.Create(TAtalhoData.Create(Key, Shift)));
+
+end;
+
 procedure TFormMainGestor.FormShow(Sender: TObject);
 begin
+  FRecSelecionado  :=recCadastro;
   TNavigationManager.Inicializar(recFrame,self) ;
 
   TNavigationController.Instancia.OnOverlayFechado :=
@@ -57,16 +79,29 @@ end;
 procedure TFormMainGestor.recCadastroClick(Sender: TObject);
 begin
   TNavigationManager.IrParaMenuCadastro;
+  SelecionaRec(sender);
 end;
 
 procedure TFormMainGestor.recPedidoClick(Sender: TObject);
 begin
 TNavigationManager.IrParaPedidos;
+  SelecionaRec(sender);
+
 end;
 
-procedure TFormMainGestor.Rectangle1Click(Sender: TObject);
+procedure TFormMainGestor.recRElatoriosClick(Sender: TObject);
 begin
 TNavigationManager.irParaDashboard;
+  SelecionaRec(sender);
+
+end;
+
+procedure TFormMainGestor.SelecionaRec(Sender: TObject);
+begin
+  FRecSelecionado.Fill.Kind :=  TBrushKind.None;
+  Trectangle(Sender).Fill.Kind :=  TBrushKind.Solid;
+  Trectangle(Sender).Fill.color := $1BFFFFFF;
+  FRecSelecionado:=Trectangle(Sender);
 end;
 
 procedure TFormMainGestor.AplicarPermissoes;
@@ -79,10 +114,13 @@ begin
   end;
 
 
+
   if TSessao.Instancia.EhAtendente then
   begin
      recCadastro.Visible := false;
-     //TNavigationManager
+     recRElatorios.Visible :=false;
+
+
   end;
 
   // (Pedidos todos acessam, não mexe)

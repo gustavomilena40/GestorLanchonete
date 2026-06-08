@@ -60,7 +60,9 @@ uses
   Infra.Frames.ConfigCardItemDashboardProduto in 'Infra\Frames\Infra.Frames.ConfigCardItemDashboardProduto.pas',
   Infra.Frames.ConfigCardItemDashboardIngrediente in 'Infra\Frames\Infra.Frames.ConfigCardItemDashboardIngrediente.pas',
   Service.HTTP.Cambio in 'Service\HTTP\Service.HTTP.Cambio.pas',
-  Service.Dashboard.CsvExporter in 'Service\Dashboard\Service.Dashboard.CsvExporter.pas';
+  Service.Dashboard.CsvExporter in 'Service\Dashboard\Service.Dashboard.CsvExporter.pas',
+  Infra.Error.Handler in 'Infra\Error\Infra.Error.Handler.pas',
+  Infra.Messaging.Atalho in 'Infra\Messaging\Infra.Messaging.Atalho.pas';
 
 {$R *.res}
 
@@ -68,6 +70,7 @@ begin
   ReportMemoryLeaksOnShutdown:=true;
   GlobalUseSkia := True;
   Application.Initialize;
+  Application.OnException := TErrorHandler.HandleException;
   Application.CreateForm(TFormMainGestor, FormMainGestor);
   Application.CreateForm(TFramePedido, FramePedido);
   Application.Run;

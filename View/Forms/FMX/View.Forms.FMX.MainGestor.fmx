@@ -8,6 +8,7 @@ object FormMainGestor: TFormMainGestor
   FormFactor.Width = 320
   FormFactor.Height = 480
   FormFactor.Devices = [Desktop]
+  OnKeyDown = FormKeyDown
   OnShow = FormShow
   DesignerMasterStyle = 0
   object recMenu: TRectangle
@@ -33,7 +34,7 @@ object FormMainGestor: TFormMainGestor
     Stroke.Kind = None
     object recCadastro: TRectangle
       Align = Top
-      Fill.Kind = None
+      Fill.Color = x1BFFFFFF
       Padding.Top = 5.000000000000000000
       Position.Y = 75.000000000000000000
       Sides = [Bottom]
@@ -208,7 +209,7 @@ object FormMainGestor: TFormMainGestor
         Size.PlatformDefault = False
       end
     end
-    object Rectangle1: TRectangle
+    object recRElatorios: TRectangle
       Align = Top
       Fill.Kind = None
       Position.Y = 175.000000000000000000
@@ -217,7 +218,7 @@ object FormMainGestor: TFormMainGestor
       Size.Height = 50.000000000000000000
       Size.PlatformDefault = False
       Stroke.Color = xFFCCCCCC
-      OnClick = Rectangle1Click
+      OnClick = recRElatoriosClick
       object Label1: TLabel
         Align = Client
         StyledSettings = [Family, Style]

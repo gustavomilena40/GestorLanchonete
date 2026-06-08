@@ -34,7 +34,6 @@ type
     recCardFaturamento: TRectangle;
     lbFatTitulo: TLabel;
     lbFatValor: TLabel;
-    lbFatDescontos: TLabel;
     recCardVendas: TRectangle;
     lbVendasTitulo: TLabel;
     lbVendasValor: TLabel;
@@ -52,6 +51,7 @@ type
     Layout1: TLayout;
     Image1: TImage;
     Label1: TLabel;
+    lbFatDescontos: TLabel;
     procedure recBtnFiltrarClick(Sender: TObject);
     procedure FramePainting(Sender: TObject; Canvas: TCanvas;
       const ARect: TRectF);

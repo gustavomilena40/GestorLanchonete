@@ -279,14 +279,14 @@ inherited FrameDashboard: TFrameDashboard
             Position.X = 20.000000000000000000
             Position.Y = 112.000000000000000000
             Size.Width = 1156.000000000000000000
-            Size.Height = 140.000000000000000000
+            Size.Height = 90.000000000000000000
             Size.PlatformDefault = False
             object recCardFaturamento: TRectangle
               Align = Left
               Fill.Color = claWhite
               Margins.Right = 16.000000000000000000
               Size.Width = 380.000000000000000000
-              Size.Height = 140.000000000000000000
+              Size.Height = 90.000000000000000000
               Size.PlatformDefault = False
               Stroke.Color = xFFE0E0E0
               XRadius = 12.000000000000000000
@@ -320,21 +320,21 @@ inherited FrameDashboard: TFrameDashboard
                 TextSettings.FontColor = xFF333333
                 Text = 'R$ 0,00'
                 TabOrder = 1
-              end
-              object lbFatDescontos: TLabel
-                Align = Top
-                StyledSettings = [Family]
-                Margins.Left = 20.000000000000000000
-                Margins.Top = 8.000000000000000000
-                Position.X = 20.000000000000000000
-                Position.Y = 86.000000000000000000
-                Size.Width = 360.000000000000000000
-                Size.Height = 20.000000000000000000
-                Size.PlatformDefault = False
-                TextSettings.Font.Size = 13.000000000000000000
-                TextSettings.FontColor = claRed
-                Text = 'Descontos: R$ 0,00'
-                TabOrder = 2
+                object lbFatDescontos: TLabel
+                  Align = Right
+                  StyledSettings = [Family]
+                  Margins.Left = 20.000000000000000000
+                  Margins.Top = 8.000000000000000000
+                  Position.X = 216.000000000000000000
+                  Position.Y = 8.000000000000000000
+                  Size.Width = 144.000000000000000000
+                  Size.Height = 30.000000000000000000
+                  Size.PlatformDefault = False
+                  TextSettings.Font.Size = 13.000000000000000000
+                  TextSettings.FontColor = claRed
+                  Text = 'Descontos: R$ 0,00'
+                  TabOrder = 2
+                end
               end
             end
             object recCardVendas: TRectangle
@@ -343,7 +343,7 @@ inherited FrameDashboard: TFrameDashboard
               Margins.Right = 16.000000000000000000
               Position.X = 396.000000000000000000
               Size.Width = 380.000000000000000000
-              Size.Height = 140.000000000000000000
+              Size.Height = 90.000000000000000000
               Size.PlatformDefault = False
               Stroke.Color = xFFE0E0E0
               XRadius = 12.000000000000000000
@@ -383,7 +383,7 @@ inherited FrameDashboard: TFrameDashboard
               Align = Client
               Fill.Color = claWhite
               Size.Width = 364.000000000000000000
-              Size.Height = 140.000000000000000000
+              Size.Height = 90.000000000000000000
               Size.PlatformDefault = False
               Stroke.Color = xFFE0E0E0
               XRadius = 12.000000000000000000
@@ -425,7 +425,7 @@ inherited FrameDashboard: TFrameDashboard
             Fill.Color = claWhite
             Margins.Top = 16.000000000000000000
             Position.X = 20.000000000000000000
-            Position.Y = 268.000000000000000000
+            Position.Y = 218.000000000000000000
             Size.Width = 1156.000000000000000000
             Size.Height = 200.000000000000000000
             Size.PlatformDefault = False
@@ -471,7 +471,7 @@ inherited FrameDashboard: TFrameDashboard
             Fill.Color = claWhite
             Margins.Top = 16.000000000000000000
             Position.X = 20.000000000000000000
-            Position.Y = 484.000000000000000000
+            Position.Y = 434.000000000000000000
             Size.Width = 1156.000000000000000000
             Size.Height = 200.000000000000000000
             Size.PlatformDefault = False

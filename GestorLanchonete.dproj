@@ -93,7 +93,6 @@
         <Icon_MainIcon>$(BDS)\bin\delphi_PROJECTICON.ico</Icon_MainIcon>
         <Icns_MainIcns>$(BDS)\bin\delphi_PROJECTICNS.icns</Icns_MainIcns>
         <SanitizedProjectName>GestorLanchonete</SanitizedProjectName>
-        <DCC_ExeOutput>.\$(Platform)\$(Config)</DCC_ExeOutput>
         <DCC_Define>SKIA;$(DCC_Define)</DCC_Define>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Android)'!=''">
@@ -376,6 +375,8 @@
         <DCCReference Include="Infra\Frames\Infra.Frames.ConfigCardItemDashboardIngrediente.pas"/>
         <DCCReference Include="Service\HTTP\Service.HTTP.Cambio.pas"/>
         <DCCReference Include="Service\Dashboard\Service.Dashboard.CsvExporter.pas"/>
+        <DCCReference Include="Infra\Error\Infra.Error.Handler.pas"/>
+        <DCCReference Include="Infra\Messaging\Infra.Messaging.Atalho.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
@@ -804,7 +805,7 @@
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="Win32\Debug\GestorLanchonete.exe" Configuration="Debug" Class="ProjectOutput">
+                <DeployFile LocalName="GestorLanchonete.exe" Configuration="Debug" Class="ProjectOutput">
                     <Platform Name="Win32">
                         <RemoteName>GestorLanchonete.exe</RemoteName>
                         <Overwrite>true</Overwrite>

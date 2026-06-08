@@ -1,0 +1,45 @@
+[2026-06-07 18:12:05] EConvertError: 'a' is not a valid integer value
+==================================================
+  DATA/HORA : 07/06/2026 18:19:11
+  TIPO      : EConvertError
+  MENSAGEM  : 'a' is not a valid integer value
+  OPERADOR  : Administrador
+  USUARIO SO: Gustavo
+  MAQUINA   : INDNERO
+  SO        : Windows 11 (Version 25H2, OS Build 26200.8524, 64-bit Edition)
+  APP       : GestorLanchonete.exe
+==================================================
+
+==================================================
+  DATA/HORA : 07/06/2026 18:19:30
+  TIPO      : EConvertError
+  MENSAGEM  : 'a' is not a valid integer value
+  OPERADOR  : Administrador
+  USUARIO SO: Gustavo
+  MAQUINA   : INDNERO
+  SO        : Windows 11 (Version 25H2, OS Build 26200.8524, 64-bit Edition)
+  APP       : GestorLanchonete.exe
+==================================================
+
+==================================================
+  DATA/HORA : 07/06/2026 18:31:26
+  TIPO      : EAccessViolation
+  MENSAGEM  : Access violation at address 00F8B63D in module 'GestorLanchonete.exe'. Read of address 00000390
+  OPERADOR  : Administrador
+  USUARIO SO: Gustavo
+  MAQUINA   : INDNERO
+  SO        : Windows 11 (Version 25H2, OS Build 26200.8524, 64-bit Edition)
+  APP       : GestorLanchonete.exe
+==================================================
+
+==================================================
+  DATA/HORA : 07/06/2026 18:31:29
+  TIPO      : EAccessViolation
+  MENSAGEM  : Access violation at address 00F8B63D in module 'GestorLanchonete.exe'. Read of address 00000390
+  OPERADOR  : Administrador
+  USUARIO SO: Gustavo
+  MAQUINA   : INDNERO
+  SO        : Windows 11 (Version 25H2, OS Build 26200.8524, 64-bit Edition)
+  APP       : GestorLanchonete.exe
+==================================================
+

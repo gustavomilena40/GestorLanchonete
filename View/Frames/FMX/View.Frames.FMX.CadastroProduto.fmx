@@ -1,10 +1,10 @@
 inherited FrameCadastroProduto: TFrameCadastroProduto
   Size.Width = 816.000000000000000000
-  Size.Height = 600.000000000000000000
+  Size.Height = 624.000000000000000000
   object LayoutRaiz: TLayout
     Align = Contents
     Size.Width = 816.000000000000000000
-    Size.Height = 600.000000000000000000
+    Size.Height = 624.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 0
     object recHeader: TRectangle
@@ -33,7 +33,7 @@ inherited FrameCadastroProduto: TFrameCadastroProduto
       Align = Client
       Fill.Color = xFFF0F0F0
       Size.Width = 816.000000000000000000
-      Size.Height = 540.000000000000000000
+      Size.Height = 564.000000000000000000
       Size.PlatformDefault = False
       Stroke.Kind = None
       object layForm: TLayout
@@ -42,7 +42,7 @@ inherited FrameCadastroProduto: TFrameCadastroProduto
         Padding.Top = 10.000000000000000000
         Padding.Right = 20.000000000000000000
         Padding.Bottom = 20.000000000000000000
-        Position.Y = 168.000000000000000000
+        Position.Y = 192.000000000000000000
         Size.Width = 816.000000000000000000
         Size.Height = 372.000000000000000000
         Size.PlatformDefault = False
@@ -404,13 +404,13 @@ inherited FrameCadastroProduto: TFrameCadastroProduto
         Padding.Right = 20.000000000000000000
         Padding.Bottom = 10.000000000000000000
         Size.Width = 816.000000000000000000
-        Size.Height = 168.000000000000000000
+        Size.Height = 192.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         object ListBoxProdutos: TListBox
           Align = Client
           Size.Width = 776.000000000000000000
-          Size.Height = 132.000000000000000000
+          Size.Height = 156.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
           DisableFocusEffect = True
@@ -419,7 +419,7 @@ inherited FrameCadastroProduto: TFrameCadastroProduto
           DefaultItemStyles.GroupFooterStyle = ''
           OnItemClick = ListBoxProdutosItemClick
           Viewport.Width = 772.000000000000000000
-          Viewport.Height = 128.000000000000000000
+          Viewport.Height = 152.000000000000000000
         end
         object recHeaderLista: TRectangle
           Align = Top

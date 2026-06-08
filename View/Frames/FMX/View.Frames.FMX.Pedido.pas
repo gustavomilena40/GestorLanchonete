@@ -16,7 +16,8 @@ uses
   Infra.Frames.ConfigCardProduto,
   Infra.Frames.ConfigCardItemCarrinho, Model.Generics.ItemBusca,
   Model.Classes.Pedido,
-  Model.Classes.Cliente;
+  Model.Classes.Cliente, System.Messaging,
+  Infra.Messaging.Atalho;
 
 type
   TFramePedido = class(TFrameBase)
@@ -58,7 +59,7 @@ type
     layDesconto: TLayout;
     lbTituloDesconto: TLabel;
     lbVLDesconto: TLabel;
-    Rectangle3: TRectangle;
+    recBtPagar: TRectangle;
     Label3: TLabel;
     timerCLick: TTimer;
     recClienteSelecionado: TRectangle;
@@ -68,14 +69,16 @@ type
     edTelefoneCliente: TEdit;
     edNomeCliente: TEdit;
     Line2: TLine;
+    lbDolar: TLabel;
     procedure recConfirmarClick(Sender: TObject);
     procedure recConsultaPedidoClick(Sender: TObject);
     procedure Rectangle2Click(Sender: TObject);
-    procedure Rectangle3Click(Sender: TObject);
+    procedure recBtPagarClick(Sender: TObject);
     procedure timerCLickTimer(Sender: TObject);
     procedure edBuscaChangeTracking(Sender: TObject);
     procedure recBtnBuscarClienteClick(Sender: TObject);
     procedure edTelefoneClienteChangeTracking(Sender: TObject);
+    procedure lbDolarClick(Sender: TObject);
   private
     { managers genéricos — este frame é dono deles, NÃO dos dados }
     FCategoriaManager: TGenericCardManager<TCategoria>;
@@ -91,6 +94,8 @@ type
     // campo no TFramePedido:
     FPedidosAbertos: TObjectList<TPedido>;
     // dona dos pedidos da última consulta
+    FAtalhoSubId: Integer;   // id da inscricao, pra cancelar depois
+    procedure TratarAtalho(const Sender: TObject; const M: TMessage);
 
     { setup }
     procedure InicializarManagers;
@@ -151,7 +156,8 @@ uses
   View.Frames.FMX.cardproduto,
   View.Frames.FMX.Produto,
   View.Frames.FMX.carditemcarrinho,
-  Service.API.Manager;
+  Service.API.Manager,
+  Service.HTTP.Cambio;
 
 { ===== Ciclo de vida ===== }
 
@@ -166,6 +172,30 @@ begin
   AtualizarCarrinho;
   AtualizarCliente; //
 
+  FAtalhoSubId := TMessageManager.DefaultManager.SubscribeToMessage(
+  TAtalhoMessage, TratarAtalho);
+
+end;
+
+procedure TFramePedido.lbDolarClick(Sender: TObject);
+begin
+  inherited;
+
+  if lbTotal.Text.Contains('US') then
+  begin
+    AtualizarTotal;   // reescreve o total em R$
+    Exit;
+  end;
+
+  // senao, converte pra dolar
+  TCambioService.ConverterParaDolar(TCacheManager.Carrinho.Total,
+    procedure(ASucesso: Boolean; AValor: Double; const AErro: string)
+    begin
+      if ASucesso then
+        lbTotal.Text := FormatFloat('US$ ##0.00', AValor)
+      else
+        lbTotal.Text := 'US$ --';
+    end);
 end;
 
 destructor TFramePedido.Destroy;
@@ -174,6 +204,8 @@ begin
   FProdutoManager.Free;
   FCarrinhoManager.Free;
   // NÃO liberar FCategoriaSelecionada nem o carrinho (são do cache/sessão)
+  TMessageManager.DefaultManager.Unsubscribe(TAtalhoMessage, FAtalhoSubId);
+
   inherited;
 end;
 
@@ -212,7 +244,7 @@ begin
     procedure
     begin
       try
-        TCacheManager.Categorias.Lista; // garante carga
+        TCacheManager.Categorias.Lista;
         TThread.Queue(nil,
           procedure
           begin
@@ -239,15 +271,14 @@ end;
 
 procedure TFramePedido.OnCategoriaClick(ACategoria: TCategoria);
 begin
+  edBusca.Text := '' ;
   FCategoriaSelecionada := ACategoria;
   CarregarProdutosDaCategoria(ACategoria);
 
-  // liga o card da categoria clicada, desliga os outros
   for var I := 0 to FCategoriaManager.Cards.Count - 1 do
     TFrameCardCategoria(FCategoriaManager.Cards[I])
       .SetSelecionado(FCategoriaManager.Data[I] = ACategoria);
 
-  // TODO: marcar visualmente o card selecionado (SetSelecionado nos cards)
 end;
 
 { ===== Produtos ===== }
@@ -257,7 +288,6 @@ var
   LFiltrados: TObjectList<TProduto>;
   LProd: TProduto;
 begin
-  // lista filtrada NÃO-owner: só referencia os produtos do cache, não copia nem libera
   LFiltrados := TObjectList<TProduto>.Create(False);
   try
     for LProd in TCacheManager.Produtos.Lista do
@@ -266,19 +296,39 @@ begin
 
     FProdutoManager.LoadData(LFiltrados);
   finally
-    LFiltrados.Free; // libera só o invólucro; os produtos seguem vivos no cache
+    LFiltrados.Free;
   end;
 end;
 
 procedure TFramePedido.FiltrarProdutos(const ATexto: string);
+var
+  LFiltrados: TObjectList<TProduto>;
+  LProd: TProduto;
+  LTexto: string;
 begin
-  // TODO: filtra os produtos da categoria atual pelo texto da busca
-end;
+  LTexto := ATexto.Trim.ToLower;
+
+  if LTexto = '' then
+  begin
+    if Assigned(FCategoriaSelecionada) then
+      CarregarProdutosDaCategoria(FCategoriaSelecionada);
+    ResetFocus;
+    Exit;
+  end;
+
+  LFiltrados := TObjectList<TProduto>.Create(False);
+  try
+    for LProd in TCacheManager.Produtos.Lista do
+      if Pos(LTexto, LProd.Nome.ToLower) > 0 then
+        LFiltrados.Add(LProd);
+
+    FProdutoManager.LoadData(LFiltrados);
+  finally
+    LFiltrados.Free;
+  end;end;
 
 procedure TFramePedido.OnProdutoClick(AProduto: TProduto);
 begin
-  // se o produto tem ingredientes -> abre overlay de adicionais
-  // senão -> adiciona direto ao carrinho
   if AProduto.Ingredientes.Count > 0 then
     AbrirOverlayAdicionais(AProduto)
   else
@@ -296,7 +346,6 @@ end;
 
 procedure TFramePedido.AtualizarCarrinho;
 begin
-  // Itens é FPedido.Produtos (owner); o manager copia refs pra FData não-owner -> seguro
   FCarrinhoManager.LoadData(TCacheManager.Carrinho.Itens);
 
   lbSemItens.Visible := TCacheManager.Carrinho.Vazio;
@@ -304,7 +353,6 @@ begin
 
   AtualizarTotal;
   VerificarPromocaoRefri;
-  // verifica e, se mudar o carrinho, redesenha de novo (sem reentrar)
 
 end;
 
@@ -317,10 +365,8 @@ begin
   lbTotal.Text := FormatFloat('R$ ##0.00', TCacheManager.Carrinho.Total);
   lbqtd.Text := IntToStr(TCacheManager.Carrinho.QuantidadeItens);
 
-  // desconto só aparece quando há valor
   lbVLDesconto.Text := '- ' + FormatFloat('R$ ##0.00', LDesconto);
   layDesconto.Visible := LDesconto > 0;
-  // aqui é só o subtotal de exibição por enquanto.
 end;
 
 procedure TFramePedido.OnRemoverItemCarrinho(AItem: TPedidoProduto);
@@ -333,7 +379,6 @@ end;
 
 procedure TFramePedido.AbrirOverlayAdicionais(AProduto: TProduto);
 begin
-  // esboço — montar no TFramePedido
   FProdutoOverlay := AProduto;
   TNavigationManager.AbrirOverlayProduto(AProduto, OnAdicionaisConfirmados);
 end;
@@ -342,15 +387,16 @@ end;
 
 procedure TFramePedido.recBtnBuscarClienteClick(Sender: TObject);
 begin
-  // se ja tem cliente selecionado, o botao age como "Novo": solta o cliente e libera os edits
+  ResetFocus;
+
   var aCliente:=TCacheManager.Carrinho.Cliente;
   if Assigned(aCliente) then
   begin
-    TCacheManager.Carrinho.SetCliente(nil);   // volta a anonimo (IdCliente := 0)
+    TCacheManager.Carrinho.SetCliente(nil);
     edNomeCliente.Text     := '';
     edTelefoneCliente.Text := '';
-    AtualizarCliente;        // libera edits + botao volta a "Buscar"
-    AtualizarTotal;          // sem cliente fiel, o +5% pode sair -> recalcula
+    AtualizarCliente;
+    AtualizarTotal;
     Exit;
   end;
 
@@ -362,11 +408,11 @@ begin
       LItens: TList<TItemBusca>;
     begin
       try
-        TCacheManager.Clientes.Lista;   // garante carga (lazy)
+        TCacheManager.Clientes.Lista;
         TThread.Queue(nil,
           procedure
           begin
-            LClientes := TCacheManager.Clientes.Lista;   // do cache (NAO liberar)
+            LClientes := TCacheManager.Clientes.Lista;
             LItens := TList<TItemBusca>.Create;
             try
               for var LCli in LClientes do
@@ -379,12 +425,12 @@ begin
                   if Length(ASelecionados) > 0 then
                   begin
                     TCacheManager.Carrinho.SetCliente(TCliente(ASelecionados[0]));
-                    AtualizarCliente;   // preenche + trava + botao "Novo"
-                    AtualizarTotal;     // cliente fiel pode ativar o +5%
+                    AtualizarCliente;
+                    AtualizarTotal;
                   end;
                 end);
             finally
-              LItens.Free;   // so o involucro; os TCliente sao do cache
+              LItens.Free;
             end;
           end);
       except
@@ -407,6 +453,8 @@ var
   LEditando: Boolean;
   LPedido: TPedido;
 begin
+  ResetFocus;
+
   if TCacheManager.Carrinho.Vazio then
   begin
     TNavigationManager.Mensagem('Atenção', 'Adicione itens ao pedido.',
@@ -431,7 +479,7 @@ begin
 
   LEditando := TCacheManager.Carrinho.EmEdicao;
   LPedido := TCacheManager.Carrinho.Pedido;
-  // o pedido em construção (carrinho é dono)
+
 
   recConfirmar.Enabled := False;
   lbConfirmar.Text := 'Salvando...';
@@ -441,10 +489,10 @@ begin
     begin
       try
         if LEditando then
-          TApiManager.Pedidos.Atualizar(LPedido).Free // PUT /pedidos/:id
+          TApiManager.Pedidos.Atualizar(LPedido).Free
         else
           TApiManager.Pedidos.Criar(LPedido).Free;
-        // POST /pedidos (vem 'aberto')
+
 
         TThread.Queue(nil,
           procedure
@@ -481,8 +529,8 @@ end;
 procedure TFramePedido.recConsultaPedidoClick(Sender: TObject);
 var
 a:integer;
-// helper rapido (pode ser uma function privada no frame)
 begin
+  ResetFocus;
 
   TTask.Run(
     procedure
@@ -512,7 +560,7 @@ begin
                   Format('Pedido #%d - %s - %s',
                     [LPed.Id, LNomeCli, FormatFloat('R$ ##0.00', LPed.ValorTotal)]),
                   LPed));
-              end;              // guarda ref ao TPedido vivo (FPedidosAbertos é dona)
+              end;
 
               TNavigationManager.AbrirBusca('Pedidos em aberto',
                 LItens.ToArray, False,
@@ -520,11 +568,9 @@ begin
                 begin
                   if Length(ASelecionados) > 0 then
                     CarregarPedidoSelecionado(TPedido(ASelecionados[0]).Id);
-                  // não libero FPedidosAbertos aqui: só na próxima consulta ou no Destroy
                 end);
             finally
               LItens.Free;
-              // o invólucro de TItemBusca; os TPedido seguem em FPedidosAbertos
             end;
           end);
       except
@@ -549,14 +595,21 @@ begin
   TCacheManager.Carrinho.Limpar; // zera itens E o Id (volta a POST)
   AtualizarCarrinho;
   FCategoriaSelecionada := nil;
+  edNomeCliente.Text     := '';
+  edTelefoneCliente.Text := '';
+  AtualizarCliente;        // reflete "sem cliente": libera edits + botao "Buscar"
 
+  ResetFocus;
 end;
 
-procedure TFramePedido.Rectangle3Click(Sender: TObject);
+procedure TFramePedido.recBtPagarClick(Sender: TObject);
 var
   LEditando: Boolean;
   LPedido: TPedido;
 begin
+
+  ResetFocus;
+
   if TCacheManager.Carrinho.Vazio then
   begin
     TNavigationManager.Mensagem('Atenção', 'Adicione itens ao pedido.',
@@ -580,51 +633,51 @@ begin
 
   LEditando := TCacheManager.Carrinho.EmEdicao;
   LPedido := TCacheManager.Carrinho.Pedido;
-  // o pedido em construção (carrinho é dono)
 
   recConfirmar.Enabled := False;
   lbConfirmar.Text := 'Salvando...';
 
-  TTask.Run(
-    procedure
-    begin
-      try
-        if LEditando then
-          TApiManager.Pedidos.Atualizar(LPedido).Free // PUT /pedidos/:id
-        else
-          TApiManager.Pedidos.Criar(LPedido).Free;
-        // POST /pedidos (vem 'aberto')
+TTask.Run(
+  procedure
+  var
+    LRetorno: TPedido;
+  begin
+    try
+      if LEditando then
+        LRetorno := TApiManager.Pedidos.Atualizar(LPedido)   // PUT
+      else
+        LRetorno := TApiManager.Pedidos.Criar(LPedido);      // POST -> vem com Id
 
+      TThread.Queue(nil,
+        procedure
+        begin
+          try
+            // joga o Id retornado de volta no pedido do carrinho
+            // (no Criar, e o Id novo do banco; sem isso o pagamento ve Id = 0)
+            TCacheManager.Carrinho.Pedido.Id := LRetorno.Id;
+
+            recConfirmar.Enabled := True;
+            lbConfirmar.Text := 'Confirmar Pedido';
+            AtualizarCarrinho;
+            TNavigationManager.irParaPagamento(OnPagamentoConcluido);
+          finally
+            LRetorno.Free;   // libera DEPOIS de copiar o Id, dentro do Queue
+          end;
+        end);
+    except
+      on E: Exception do
+      begin
+        var LMsg := ExtrairMensagemErro(E.Message);
         TThread.Queue(nil,
           procedure
           begin
-            recConfirmar.Enabled := true;
+            recConfirmar.Enabled := True;
             lbConfirmar.Text := 'Confirmar Pedido';
-            // TCacheManager.Carrinho.Limpar;   // zera (e volta a POST: Id = 0)
-            AtualizarCarrinho;
-
-            TNavigationManager.irParaPagamento(OnPagamentoConcluido);
-            // if LEditando then
-            // TNavigationManager.Mensagem('Sucesso', 'Pedido atualizado.', MTSucesso)
-            // else
-            // TNavigationManager.Mensagem('Sucesso', 'Pedido salvo.', MTSucesso);
+            TNavigationManager.Mensagem('Erro', 'Erro ao salvar: ' + LMsg, MTErro);
           end);
-      except
-        on E: Exception do
-        begin
-          var
-          LMsg := ExtrairMensagemErro(E.Message);
-          TThread.Queue(nil,
-            procedure
-            begin
-              recConfirmar.Enabled := true;
-              lbConfirmar.Text := 'Confirmar Pedido';
-              TNavigationManager.Mensagem('Erro', 'Erro ao salvar: ' +
-                LMsg, MTErro);
-            end);
-        end;
       end;
-    end);
+    end;
+  end);
 
 end;
 
@@ -647,6 +700,24 @@ begin
 
 end;
 
+procedure TFramePedido.TratarAtalho(const Sender: TObject; const M: TMessage);
+var
+  LData: TAtalhoData;
+begin
+  LData := TAtalhoMessage(M).Value;
+
+  case LData.Key of
+    vkF1: Rectangle2Click(nil);              // novo (limpa carrinho / novo pedido)
+    vkF2: edNomeCliente.SetFocus;            // foco no nome do cliente
+    vkF3: recBtnBuscarClienteClick(nil);     // buscar cliente
+    vkF4: recConsultaPedidoClick(nil);       // consultar pedidos em aberto
+    vkF5: edBusca.SetFocus;                  // buscar produto (foco na busca)
+    vkF6: recConfirmarClick(nil);            // gravar pedido
+    vkF7: recBtPagarclick(nil);              // pagar
+  end;
+
+end;
+
 procedure TFramePedido.CarregarPedidoSelecionado(AId: Integer);
 begin
   TTask.Run(
@@ -656,27 +727,35 @@ begin
     begin
       try
         LPedido := TApiManager.Pedidos.GetPorId(AId);
-        // GET /pedidos/:id (COM itens)
+        TCacheManager.Clientes.Lista;
+
         TThread.Queue(nil,
           procedure
           begin
-            TCacheManager.Carrinho.CarregarPedido(LPedido);
-            // copia tudo pra dentro
+            TCacheManager.Carrinho.CarregarPedido(LPedido);   // copia tudo pra dentro
+
+            var LIdCli := LPedido.IdCliente;
+            if LIdCli > 0 then
+            begin
+              var LCli := TCacheManager.Clientes.BuscarPorId(LIdCli);
+              if Assigned(LCli) then
+                TCacheManager.Carrinho.SetCliente(LCli);
+            end;
+
             AtualizarCarrinho;
-            LPedido.Free; // libera DEPOIS de copiar, dentro do Queue
-            TNavigationManager.Mensagem('Pedido',
-              Format('Pedido #%d carregado.', [AId]), MTInfo);
+            AtualizarCliente;
+
+            LPedido.Free;
+            TNavigationManager.Mensagem('Pedido', Format('Pedido #%d carregado.', [AId]), MTInfo);
           end);
       except
         on E: Exception do
         begin
-          var
-          LMsg := ExtrairMensagemErro(E.Message);
+          var LMsg := ExtrairMensagemErro(E.Message);
           TThread.Queue(nil,
             procedure
             begin
-              TNavigationManager.Mensagem('Erro', 'Erro ao carregar pedido: ' +
-                LMsg, MTErro);
+              TNavigationManager.Mensagem('Erro', 'Erro ao carregar pedido: ' + LMsg, MTErro);
             end);
         end;
       end;
@@ -686,6 +765,7 @@ end;
 procedure TFramePedido.edBuscaChangeTracking(Sender: TObject);
 begin
   FiltrarProdutos(edBusca.Text);
+
 end;
 
 procedure TFramePedido.edTelefoneClienteChangeTracking(Sender: TObject);
@@ -722,7 +802,7 @@ var
   LRefri: TProduto;
 begin
   if TCacheManager.Carrinho.TemDireitoRefri and not TCacheManager.Carrinho.TemRefriBrinde
-  then // só checa o BRINDE, não avulso
+  then
   begin
     LRefri := nil;
     for var P in TCacheManager.Produtos.Lista do
@@ -734,7 +814,7 @@ begin
 
     if Assigned(LRefri) then
     begin
-      TCacheManager.Carrinho.AddRefriBrinde(LRefri); // marca como brinde
+      TCacheManager.Carrinho.AddRefriBrinde(LRefri);
       AtualizarCarrinho;
       TNavigationManager.Mensagem('Promoção',
         'Você ganhou um Refrigerante grátis!', MTSucesso);
@@ -743,14 +823,13 @@ begin
   else if (not TCacheManager.Carrinho.TemDireitoRefri) and
     TCacheManager.Carrinho.TemRefriBrinde then
   begin
-    TCacheManager.Carrinho.RemoverRefriBrinde; // remove só o brinde
+    TCacheManager.Carrinho.RemoverRefriBrinde;
     AtualizarCarrinho;
   end;
 end;
 
 procedure TFramePedido.OnPagamentoConcluido(Sender: TObject);
 begin
-  // pagou -> limpa e redesenha
   TCacheManager.Carrinho.Limpar;
   AtualizarCarrinho;
 end;
@@ -763,19 +842,17 @@ begin
 
   if Assigned(LCliente) then
   begin
-    // tem cliente -> exibe nos edits e trava; botao vira "Novo"
     edNomeCliente.Text := LCliente.Nome;
     edTelefoneCliente.Text := LCliente.Telefone;
     edNomeCliente.Enabled := False;
     edTelefoneCliente.Enabled := False;
-    lbBtnBuscar.Text := 'Novo';
+    lbBtnBuscar.Text := 'Novo (F3)';
   end
   else
   begin
-    // sem cliente -> libera os edits pra cadastro inline; botao "Buscar"
     edNomeCliente.Enabled := true;
     edTelefoneCliente.Enabled := true;
-    lbBtnBuscar.Text := 'Buscar';
+    lbBtnBuscar.Text := 'Buscar (F3)';
   end;
 end;
 
@@ -796,7 +873,6 @@ begin
     LNovo.DataCadastro := FormatDateTime('yyyy-mm-dd', Now);
 
     LCriado := TApiManager.Clientes.Criar(LNovo);
-    // POST /clientes -> retorna com Id
     TCacheManager.Carrinho.SetCliente(LCriado);
     TCacheManager.Clientes.Invalidar;
   finally

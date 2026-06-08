@@ -39,7 +39,7 @@ inherited FrameMenuCadastro: TFrameMenuCadastro
     FlowDirection = LeftToRight
     HorizontalGap = 20.000000000000000000
     VerticalGap = 20.000000000000000000
-    object recAberturaCaixa: TRectangle
+    object recProdutos: TRectangle
       Align = Center
       Fill.Color = claWhite
       Size.Width = 200.000000000000000000
@@ -48,7 +48,7 @@ inherited FrameMenuCadastro: TFrameMenuCadastro
       Stroke.Kind = None
       XRadius = 15.000000000000000000
       YRadius = 15.000000000000000000
-      OnClick = recAberturaCaixaClick
+      OnClick = recProdutosClick
       object GlowEffect1: TGlowEffect
         Softness = 0.200000002980232200
         GlowColor = claBlack
@@ -92,7 +92,7 @@ inherited FrameMenuCadastro: TFrameMenuCadastro
         TabOrder = 1
       end
     end
-    object Rectangle3: TRectangle
+    object recIngredientes: TRectangle
       Align = Center
       Fill.Color = claWhite
       Size.Width = 200.000000000000000000
@@ -101,7 +101,7 @@ inherited FrameMenuCadastro: TFrameMenuCadastro
       Stroke.Kind = None
       XRadius = 15.000000000000000000
       YRadius = 15.000000000000000000
-      OnClick = Rectangle3Click
+      OnClick = recIngredientesClick
       object GlowEffect2: TGlowEffect
         Softness = 0.200000002980232200
         GlowColor = claBlack
@@ -145,7 +145,7 @@ inherited FrameMenuCadastro: TFrameMenuCadastro
         TabOrder = 1
       end
     end
-    object Rectangle1: TRectangle
+    object recCategorias: TRectangle
       Align = Center
       Fill.Color = claWhite
       Size.Width = 200.000000000000000000
@@ -154,7 +154,7 @@ inherited FrameMenuCadastro: TFrameMenuCadastro
       Stroke.Kind = None
       XRadius = 15.000000000000000000
       YRadius = 15.000000000000000000
-      OnClick = Rectangle1Click
+      OnClick = recCategoriasClick
       object GlowEffect4: TGlowEffect
         Softness = 0.200000002980232200
         GlowColor = claBlack
@@ -206,7 +206,7 @@ inherited FrameMenuCadastro: TFrameMenuCadastro
         Enabled = False
       end
     end
-    object Rectangle4: TRectangle
+    object recUsuarios: TRectangle
       Align = Center
       Fill.Color = claWhite
       Size.Width = 200.000000000000000000
@@ -215,7 +215,7 @@ inherited FrameMenuCadastro: TFrameMenuCadastro
       Stroke.Kind = None
       XRadius = 15.000000000000000000
       YRadius = 15.000000000000000000
-      OnClick = Rectangle4Click
+      OnClick = recUsuariosClick
       object GlowEffect3: TGlowEffect
         Softness = 0.200000002980232200
         GlowColor = claBlack
