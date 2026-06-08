@@ -42,16 +42,16 @@ inherited FrameCadastroUsuario: TFrameCadastroUsuario
         Padding.Top = 10.000000000000000000
         Padding.Right = 20.000000000000000000
         Padding.Bottom = 20.000000000000000000
-        Position.Y = 208.000000000000000000
+        Position.Y = 144.000000000000000000
         Size.Width = 764.000000000000000000
-        Size.Height = 336.000000000000000000
+        Size.Height = 400.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
         object recCardForm: TRectangle
           Align = Client
           Fill.Color = claWhite
           Size.Width = 724.000000000000000000
-          Size.Height = 306.000000000000000000
+          Size.Height = 370.000000000000000000
           Size.PlatformDefault = False
           Stroke.Color = xFFE0E0E0
           XRadius = 10.000000000000000000
@@ -59,11 +59,11 @@ inherited FrameCadastroUsuario: TFrameCadastroUsuario
           object VertScrollBox1: TVertScrollBox
             Align = Client
             Size.Width = 724.000000000000000000
-            Size.Height = 248.000000000000000000
+            Size.Height = 312.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
             Viewport.Width = 708.000000000000000000
-            Viewport.Height = 248.000000000000000000
+            Viewport.Height = 312.000000000000000000
             object layCampos: TLayout
               Align = Top
               Padding.Left = 16.000000000000000000
@@ -76,7 +76,7 @@ inherited FrameCadastroUsuario: TFrameCadastroUsuario
               object layNome: TLayout
                 Align = Top
                 Position.X = 16.000000000000000000
-                Position.Y = 16.000000000000000000
+                Position.Y = 41.000000000000000000
                 Size.Width = 676.000000000000000000
                 Size.Height = 78.000000000000000000
                 Size.PlatformDefault = False
@@ -117,11 +117,11 @@ inherited FrameCadastroUsuario: TFrameCadastroUsuario
               object layLogin: TLayout
                 Align = Top
                 Position.X = 16.000000000000000000
-                Position.Y = 94.000000000000000000
+                Position.Y = 119.000000000000000000
                 Size.Width = 676.000000000000000000
                 Size.Height = 78.000000000000000000
                 Size.PlatformDefault = False
-                TabOrder = 1
+                TabOrder = 2
                 object lbLogin: TLabel
                   Align = Top
                   StyledSettings = [Family, FontColor]
@@ -158,11 +158,11 @@ inherited FrameCadastroUsuario: TFrameCadastroUsuario
               object laySenha: TLayout
                 Align = Top
                 Position.X = 16.000000000000000000
-                Position.Y = 172.000000000000000000
+                Position.Y = 197.000000000000000000
                 Size.Width = 676.000000000000000000
                 Size.Height = 78.000000000000000000
                 Size.PlatformDefault = False
-                TabOrder = 2
+                TabOrder = 3
                 object lbSenha: TLabel
                   Align = Top
                   StyledSettings = [Family, FontColor]
@@ -200,11 +200,11 @@ inherited FrameCadastroUsuario: TFrameCadastroUsuario
               object layPerfil: TLayout
                 Align = Top
                 Position.X = 16.000000000000000000
-                Position.Y = 250.000000000000000000
+                Position.Y = 275.000000000000000000
                 Size.Width = 676.000000000000000000
                 Size.Height = 78.000000000000000000
                 Size.PlatformDefault = False
-                TabOrder = 3
+                TabOrder = 4
                 object lbPerfil: TLabel
                   Align = Top
                   StyledSettings = [Family, FontColor]
@@ -230,6 +230,19 @@ inherited FrameCadastroUsuario: TFrameCadastroUsuario
                   TabOrder = 1
                 end
               end
+              object Label2: TLabel
+                Align = Top
+                StyledSettings = [Family, FontColor]
+                Position.X = 16.000000000000000000
+                Position.Y = 16.000000000000000000
+                Size.Width = 676.000000000000000000
+                Size.Height = 25.000000000000000000
+                Size.PlatformDefault = False
+                TextSettings.Font.Size = 14.000000000000000000
+                TextSettings.Font.StyleExt = {00070000000000000004000000}
+                Text = 'Dados do Usuario:'
+                TabOrder = 1
+              end
             end
           end
           object layBotoesForm: TFlowLayout
@@ -237,7 +250,7 @@ inherited FrameCadastroUsuario: TFrameCadastroUsuario
             Padding.Left = 16.000000000000000000
             Padding.Right = 16.000000000000000000
             Padding.Bottom = 12.000000000000000000
-            Position.Y = 248.000000000000000000
+            Position.Y = 312.000000000000000000
             Size.Width = 724.000000000000000000
             Size.Height = 58.000000000000000000
             Size.PlatformDefault = False
@@ -323,13 +336,13 @@ inherited FrameCadastroUsuario: TFrameCadastroUsuario
         Padding.Right = 20.000000000000000000
         Padding.Bottom = 10.000000000000000000
         Size.Width = 764.000000000000000000
-        Size.Height = 208.000000000000000000
+        Size.Height = 144.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         object ListBoxUsuarios: TListBox
           Align = Client
           Size.Width = 724.000000000000000000
-          Size.Height = 182.000000000000000000
+          Size.Height = 93.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
           DisableFocusEffect = True
@@ -338,7 +351,20 @@ inherited FrameCadastroUsuario: TFrameCadastroUsuario
           DefaultItemStyles.GroupFooterStyle = ''
           OnItemClick = ListBoxUsuariosItemClick
           Viewport.Width = 720.000000000000000000
-          Viewport.Height = 178.000000000000000000
+          Viewport.Height = 89.000000000000000000
+        end
+        object Label1: TLabel
+          Align = Top
+          StyledSettings = [Family, FontColor]
+          Position.X = 20.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 724.000000000000000000
+          Size.Height = 25.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 14.000000000000000000
+          TextSettings.Font.StyleExt = {00070000000000000004000000}
+          Text = 'Usuarios cadastrados:'
+          TabOrder = 1
         end
       end
     end

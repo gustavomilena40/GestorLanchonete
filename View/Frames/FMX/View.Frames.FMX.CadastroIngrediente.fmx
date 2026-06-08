@@ -45,16 +45,16 @@ inherited FrameCadastroIngrediente: TFrameCadastroIngrediente
         Padding.Top = 10.000000000000000000
         Padding.Right = 20.000000000000000000
         Padding.Bottom = 20.000000000000000000
-        Position.Y = 304.000000000000000000
+        Position.Y = 264.000000000000000000
         Size.Width = 684.000000000000000000
-        Size.Height = 326.000000000000000000
+        Size.Height = 366.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
         object recCardForm: TRectangle
           Align = Client
           Fill.Color = claWhite
           Size.Width = 644.000000000000000000
-          Size.Height = 296.000000000000000000
+          Size.Height = 336.000000000000000000
           Size.PlatformDefault = False
           Stroke.Color = xFFE0E0E0
           XRadius = 10.000000000000000000
@@ -62,11 +62,11 @@ inherited FrameCadastroIngrediente: TFrameCadastroIngrediente
           object VertScrollBox1: TVertScrollBox
             Align = Client
             Size.Width = 644.000000000000000000
-            Size.Height = 296.000000000000000000
+            Size.Height = 336.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
-            Viewport.Width = 628.000000000000000000
-            Viewport.Height = 296.000000000000000000
+            Viewport.Width = 644.000000000000000000
+            Viewport.Height = 336.000000000000000000
             object flowBotoes: TFlowLayout
               Align = Top
               Margins.Left = 10.000000000000000000
@@ -75,13 +75,26 @@ inherited FrameCadastroIngrediente: TFrameCadastroIngrediente
               Margins.Bottom = 10.000000000000000000
               Position.X = 10.000000000000000000
               Position.Y = 10.000000000000000000
-              Size.Width = 608.000000000000000000
+              Size.Width = 624.000000000000000000
               Size.Height = 300.000000000000000000
               Size.PlatformDefault = False
               TabOrder = 0
               Justify = Center
               JustifyLastLine = Center
               FlowDirection = LeftToRight
+              object Label4: TLabel
+                Align = MostTop
+                StyledSettings = [Family, FontColor]
+                Margins.Left = 20.000000000000000000
+                Position.X = 8.000000000000000000
+                Size.Width = 628.000000000000000000
+                Size.Height = 25.000000000000000000
+                Size.PlatformDefault = False
+                TextSettings.Font.Size = 14.000000000000000000
+                TextSettings.Font.StyleExt = {00070000000000000004000000}
+                Text = 'Dados do ingrediente'
+                TabOrder = 1
+              end
               object layNome: TLayout
                 Align = Client
                 Size.Width = 541.000000000000000000
@@ -126,7 +139,7 @@ inherited FrameCadastroIngrediente: TFrameCadastroIngrediente
                 Size.Width = 545.000000000000000000
                 Size.Height = 84.000000000000000000
                 Size.PlatformDefault = False
-                TabOrder = 1
+                TabOrder = 2
                 object lbValor: TLabel
                   Align = Top
                   StyledSettings = [Family, FontColor]
@@ -164,8 +177,8 @@ inherited FrameCadastroIngrediente: TFrameCadastroIngrediente
               object recBtnNovo: TRectangle
                 Align = Left
                 Fill.Color = xFF6C757D
-                Position.X = 84.000000000000000000
-                Position.Y = 168.000000000000000000
+                Position.X = 92.000000000000000000
+                Position.Y = 193.000000000000000000
                 Size.Width = 140.000000000000000000
                 Size.Height = 46.000000000000000000
                 Size.PlatformDefault = False
@@ -191,8 +204,8 @@ inherited FrameCadastroIngrediente: TFrameCadastroIngrediente
                 Fill.Color = xFF1F9D55
                 Margins.Left = 10.000000000000000000
                 Margins.Right = 10.000000000000000000
-                Position.X = 234.000000000000000000
-                Position.Y = 168.000000000000000000
+                Position.X = 242.000000000000000000
+                Position.Y = 193.000000000000000000
                 Size.Width = 140.000000000000000000
                 Size.Height = 46.000000000000000000
                 Size.PlatformDefault = False
@@ -216,8 +229,8 @@ inherited FrameCadastroIngrediente: TFrameCadastroIngrediente
               object recBtnExcluir: TRectangle
                 Align = Right
                 Fill.Color = xFFD64545
-                Position.X = 384.000000000000000000
-                Position.Y = 168.000000000000000000
+                Position.X = 392.000000000000000000
+                Position.Y = 193.000000000000000000
                 Size.Width = 140.000000000000000000
                 Size.Height = 46.000000000000000000
                 Size.PlatformDefault = False
@@ -249,13 +262,13 @@ inherited FrameCadastroIngrediente: TFrameCadastroIngrediente
         Padding.Right = 20.000000000000000000
         Padding.Bottom = 10.000000000000000000
         Size.Width = 684.000000000000000000
-        Size.Height = 304.000000000000000000
+        Size.Height = 264.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         object ListBoxIngredientes: TListBox
           Align = Client
           Size.Width = 644.000000000000000000
-          Size.Height = 278.000000000000000000
+          Size.Height = 187.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
           DisableFocusEffect = True
@@ -264,7 +277,58 @@ inherited FrameCadastroIngrediente: TFrameCadastroIngrediente
           DefaultItemStyles.GroupFooterStyle = ''
           OnItemClick = ListBoxIngredientesItemClick
           Viewport.Width = 640.000000000000000000
-          Viewport.Height = 274.000000000000000000
+          Viewport.Height = 183.000000000000000000
+        end
+        object recHeaderLista: TRectangle
+          Align = Top
+          Fill.Color = xFFE8E8E8
+          Position.X = 20.000000000000000000
+          Position.Y = 41.000000000000000000
+          Size.Width = 644.000000000000000000
+          Size.Height = 26.000000000000000000
+          Size.PlatformDefault = False
+          Stroke.Kind = None
+          XRadius = 4.000000000000000000
+          YRadius = 4.000000000000000000
+          object lbColNome: TLabel
+            Align = Left
+            StyledSettings = [Family, FontColor]
+            Margins.Left = 12.000000000000000000
+            Position.X = 12.000000000000000000
+            Size.Width = 77.000000000000000000
+            Size.Height = 26.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 13.000000000000000000
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'Nome'
+            TabOrder = 1
+          end
+          object Label2: TLabel
+            Align = Left
+            StyledSettings = [Family, FontColor]
+            Margins.Left = 12.000000000000000000
+            Position.X = 101.000000000000000000
+            Size.Width = 133.000000000000000000
+            Size.Height = 26.000000000000000000
+            Size.PlatformDefault = False
+            TextSettings.Font.Size = 13.000000000000000000
+            TextSettings.Font.StyleExt = {00070000000000000004000000}
+            Text = 'Valor'
+            TabOrder = 0
+          end
+        end
+        object Label3: TLabel
+          Align = Top
+          StyledSettings = [Family, FontColor]
+          Position.X = 20.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 644.000000000000000000
+          Size.Height = 25.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 14.000000000000000000
+          TextSettings.Font.StyleExt = {00070000000000000004000000}
+          Text = 'Ingredientes cadastrados:'
+          TabOrder = 1
         end
       end
     end

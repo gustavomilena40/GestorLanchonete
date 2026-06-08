@@ -121,7 +121,7 @@ begin
   FProdutos.Free;
   FCategorias.Free;
   FUsuarios.free;
- FCarrinho.Free;
+  FCarrinho.Free;
 end;
 
 end.

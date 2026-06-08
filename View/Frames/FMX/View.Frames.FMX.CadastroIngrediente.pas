@@ -35,6 +35,11 @@ type
     recBtnSalvar: TRectangle;
     lbBtnSalvar: TLabel;
     VertScrollBox1: TVertScrollBox;
+    recHeaderLista: TRectangle;
+    lbColNome: TLabel;
+    Label2: TLabel;
+    Label3: TLabel;
+    Label4: TLabel;
     procedure recBtnSalvarClick(Sender: TObject);
     procedure recBtnNovoClick(Sender: TObject);
     procedure ListBoxIngredientesItemClick(const Sender: TCustomListBox;

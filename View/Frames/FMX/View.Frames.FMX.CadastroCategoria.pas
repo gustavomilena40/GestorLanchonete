@@ -31,6 +31,8 @@ type
     lbBtnExcluir: TLabel;
     layLista: TLayout;
     ListBoxCategorias: TListBox;
+    Label3: TLabel;
+    Label1: TLabel;
     procedure recBtnSalvarClick(Sender: TObject);
     procedure recBtnNovoClick(Sender: TObject);
     procedure recBtnExcluirClick(Sender: TObject);

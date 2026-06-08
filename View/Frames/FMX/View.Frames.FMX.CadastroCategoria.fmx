@@ -43,16 +43,16 @@ inherited FrameCadastroCategoria: TFrameCadastroCategoria
         Padding.Top = 10.000000000000000000
         Padding.Right = 20.000000000000000000
         Padding.Bottom = 20.000000000000000000
-        Position.Y = 304.000000000000000000
+        Position.Y = 216.000000000000000000
         Size.Width = 672.000000000000000000
-        Size.Height = 258.000000000000000000
+        Size.Height = 346.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0
         object recCardForm: TRectangle
           Align = Client
           Fill.Color = claWhite
           Size.Width = 632.000000000000000000
-          Size.Height = 228.000000000000000000
+          Size.Height = 316.000000000000000000
           Size.PlatformDefault = False
           Stroke.Color = xFFE0E0E0
           XRadius = 10.000000000000000000
@@ -60,11 +60,11 @@ inherited FrameCadastroCategoria: TFrameCadastroCategoria
           object VertScrollBox1: TVertScrollBox
             Align = Client
             Size.Width = 632.000000000000000000
-            Size.Height = 228.000000000000000000
+            Size.Height = 316.000000000000000000
             Size.PlatformDefault = False
             TabOrder = 0
             Viewport.Width = 632.000000000000000000
-            Viewport.Height = 228.000000000000000000
+            Viewport.Height = 316.000000000000000000
             object flowBotoes: TFlowLayout
               Align = Top
               Margins.Left = 10.000000000000000000
@@ -72,7 +72,7 @@ inherited FrameCadastroCategoria: TFrameCadastroCategoria
               Margins.Right = 10.000000000000000000
               Margins.Bottom = 10.000000000000000000
               Position.X = 10.000000000000000000
-              Position.Y = 10.000000000000000000
+              Position.Y = 35.000000000000000000
               Size.Width = 612.000000000000000000
               Size.Height = 167.000000000000000000
               Size.PlatformDefault = False
@@ -197,6 +197,20 @@ inherited FrameCadastroCategoria: TFrameCadastroCategoria
                 end
               end
             end
+            object Label1: TLabel
+              Align = Top
+              StyledSettings = [Family, FontColor]
+              Margins.Left = 20.000000000000000000
+              Margins.Right = 20.000000000000000000
+              Position.X = 20.000000000000000000
+              Size.Width = 592.000000000000000000
+              Size.Height = 25.000000000000000000
+              Size.PlatformDefault = False
+              TextSettings.Font.Size = 14.000000000000000000
+              TextSettings.Font.StyleExt = {00070000000000000004000000}
+              Text = 'Dados da Categoria:'
+              TabOrder = 1
+            end
           end
         end
       end
@@ -207,13 +221,13 @@ inherited FrameCadastroCategoria: TFrameCadastroCategoria
         Padding.Right = 20.000000000000000000
         Padding.Bottom = 10.000000000000000000
         Size.Width = 672.000000000000000000
-        Size.Height = 304.000000000000000000
+        Size.Height = 216.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
         object ListBoxCategorias: TListBox
           Align = Client
           Size.Width = 632.000000000000000000
-          Size.Height = 278.000000000000000000
+          Size.Height = 165.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
           DisableFocusEffect = True
@@ -222,7 +236,20 @@ inherited FrameCadastroCategoria: TFrameCadastroCategoria
           DefaultItemStyles.GroupFooterStyle = ''
           OnItemClick = ListBoxIngredientesItemClick
           Viewport.Width = 628.000000000000000000
-          Viewport.Height = 274.000000000000000000
+          Viewport.Height = 161.000000000000000000
+        end
+        object Label3: TLabel
+          Align = Top
+          StyledSettings = [Family, FontColor]
+          Position.X = 20.000000000000000000
+          Position.Y = 16.000000000000000000
+          Size.Width = 632.000000000000000000
+          Size.Height = 25.000000000000000000
+          Size.PlatformDefault = False
+          TextSettings.Font.Size = 14.000000000000000000
+          TextSettings.Font.StyleExt = {00070000000000000004000000}
+          Text = 'Categorias Cadastradas:'
+          TabOrder = 1
         end
       end
     end
