@@ -175,5 +175,7 @@ Algumas funcionalidades que também poderiam ser adicionadas com relativa facili
 - Gerenciamento de imagens em cache para reduzir carregamentos desnecessários;
 - Controle de formas de pagamento para melhorar os relatórios de vendas;
 - Melhorias visuais na interface utilizando ícones, gradientes e elementos gráficos para deixar a experiência mais agradável.
+- Confirmação visual para ações
+- Tela de configurações e parametros do sistema 
 
 Como a arquitetura já está separada em camadas, boa parte dessas funcionalidades poderia ser adicionada sem necessidade de grandes alterações na estrutura principal do projeto.
